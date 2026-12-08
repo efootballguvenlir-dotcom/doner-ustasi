@@ -1,0 +1,2634 @@
+<!DOCTYPE html>
+<html lang="tr"><head><script src="https://apis.google.com/_/scs/abc-static/_/js/k=gapi.lb.tr.ivEw8aEUM_0.O/m=gapi_iframes/rt=j/sv=1/d=1/ed=1/rs=AHpOoo9IjblDcZdGas6dWd2IUf6-NCDPRA/cb=gapi.loaded_0?le=scs" async=""></script><script data-bard-client-injected="true">(function(firebaseConfig, initialAuthToken, appId) {
+        window.__firebase_config = firebaseConfig;
+        window.__initial_auth_token = initialAuthToken;
+        window.__app_id = appId;
+            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n",null,"54c6ff381f1314b3f158377ad081b3e9-doner_ustasi.html-705")</script><script data-bard-client-injected="true">
+  document.addEventListener('input', (event) => {
+    if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
+      const clonedDoc = document.cloneNode(true);
+      const injectedScripts = clonedDoc.querySelectorAll('[data-bard-client-injected="true"]');
+      injectedScripts.forEach(el => el.remove());
+      window.parent.postMessage({
+        type: 'inlineEdit',
+        html: '<!DOCTYPE html>\n' + clonedDoc.documentElement.outerHTML
+      }, '*');
+    }
+  });
+</script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
+</script><script data-bard-client-injected="true">(function(){'use strict';var k=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function m(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var q=m(this);
+function r(a,b){if(b)a:{var d=q;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&k(d,a,{configurable:!0,writable:!0,value:b})}}function t(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function u(a){return t(a())}
+r("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});r("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
+
+ MIT License
+
+ Copyright (c) 2017-2023 W.Y.
+
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+*/
+function v(a,b){var d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);var c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var aa=(()=>{var a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){var b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let y=null;function z(a={}){return y?y:a.u?y=a.u:y=w(window.getComputedStyle(document.documentElement))}function A(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
+function B(a,b={}){var d;if(!(d=b.width)){d=A(a,"border-left-width");var c=A(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=A(a,"border-top-width"),c=A(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function C(a){return new Promise((b,d)=>{var c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
+function ba(a){return u(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
+function ca(a,b,d){return u(function*(){var c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return ba(c)})}
+var D=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||D(a,b)};function da(a,b){return z(b).map(d=>{var c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
+function E(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=aa();try{b.className=`${b.className} ${f}`}catch(h){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=da(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function F(a){return a.search(/^(data:)/)!==-1}function G(a,b,d){return u(function*(){var c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);var e=yield c.blob();return new Promise((f,g)=>{var h=new FileReader;h.onerror=g;h.onloadend=()=>{try{f(d({v:c,result:h.result}))}catch(l){g(l)}};h.readAsDataURL(e)})})}const H={};function ea(a,b,d){var c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
+function I(a,b,d){return u(function*(){var c=ea(a,b,d.F);if(H[c]!=null)return H[c];d.B&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());try{let f=yield G(a,d.l,({v:g,result:h})=>{b||(b=g.headers.get("Content-Type")||"");return h.split(/,/)[1]});var e=`data:${b};base64,${f}`}catch(f){e=d.o||""}return H[c]=e})};const J={R:"application/font-woff",S:"application/font-woff",O:"application/font-truetype",C:"application/vnd.ms-fontobject",J:"image/png",H:"image/jpeg",G:"image/jpeg",D:"image/gif",N:"image/tiff",M:"image/svg+xml",P:"image/webp"};function K(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function fa(a){return u(function*(){var b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):C(b)})}function ha(a,b){return u(function*(){if(a.currentSrc){var d=document.createElement("canvas");let c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return C(d)}d=a.poster;d=yield I(d,J[K(d).toLowerCase()]||"",b);return C(d)})}
+function ia(a,b){return u(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield L(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ja(a,b){return u(function*(){return D(a,HTMLCanvasElement)?fa(a):D(a,HTMLVideoElement)?ha(a,b):D(a,HTMLIFrameElement)?ia(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
+function ka(a,b,d){return u(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;var c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(D(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||D(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>L(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
+return b})}function la(a,b,d){var c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):z(d).forEach(f=>{var g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);D(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
+function ma(a,b){D(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
+function na(a,b){return u(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){let g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield L(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
+c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
+function L(a,b,d){return u(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ja(c,b)).then(c=>ka(a,c,b)).then(c=>{D(c,Element)&&(la(a,c,b),E(a,c,":before",b),E(a,c,":after",b),D(a,HTMLTextAreaElement)&&(c.textContent=a.value),D(a,HTMLInputElement)&&c.setAttribute("value",a.value),ma(a,c));return c}).then(c=>na(c,b)):null})};const M=/url\((['"]?)([^'"]+?)\1\)/g,oa=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,pa=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function qa(a){var b=[];a.replace(M,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!F(d))}
+function ra(a,b,d,c){return u(function*(){try{let e=d?(new URL(b,d||void 0)).toString():b,f;f=yield I(e,J[K(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function sa(a,{K:b}){return b?a.replace(pa,d=>{for(;;){let [c,,e]=oa.exec(d)||[];if(!e)return"";if(e===b)return`src: ${c};`}}):a}
+function N(a,b,d){return u(function*(){if(a.search(M)===-1)return a;var c=sa(a,d);return qa(c).reduce((e,f)=>e.then(g=>ra(g,f,b,d)),Promise.resolve(c))})};function O(a,b,d){return u(function*(){var c,e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield N(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function ta(a,b){return u(function*(){(yield O("background",a,b))||(yield O("background-image",a,b));(yield O("mask",a,b))||(yield O("-webkit-mask",a,b))||(yield O("mask-image",a,b))||(yield O("-webkit-mask-image",a,b))})}
+function ua(a,b){return u(function*(){var d=D(a,HTMLImageElement);if(d&&!F(a.src)||D(a,SVGImageElement)&&!F(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield I(c,J[K(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.h?(...h)=>{try{f(b.h(...h))}catch(l){g(l)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
+function va(a,b){return u(function*(){var d=w(a.childNodes).map(c=>P(c,b));yield Promise.all(d).then(()=>a)})}function P(a,b){return u(function*(){D(a,Element)&&(yield ta(a,b),yield ua(a,b),yield va(a,b))})};const Q={};function R(a){return u(function*(){var b=Q[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return Q[a]=b})}function S(a,b){return u(function*(){var d=a.cssText,c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>u(function*(){var g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return G(g,b.l,({result:h})=>{d=d.replace(f,`url(${h})`);return[f,h]})}));return Promise.all(e).then(()=>d)})}
+function T(a){if(a==null)return[];var b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
+d.lastIndex;b.push(e[0])}return b}
+function wa(a,b){return u(function*(){var d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let h=g+1;f=R(f.href).then(l=>S(l,b)).then(l=>T(l).forEach(p=>{try{e.insertRule(p,p.startsWith("@import")?h+=1:e.cssRules.length)}catch(x){}})).catch(()=>{});c.push(f)}})}catch(f){let g=a.find(h=>h.href==null)||document.styleSheets[0];e.href!=null&&c.push(R(e.href).then(h=>S(h,b)).then(h=>T(h).forEach(l=>{g.insertRule(l,g.cssRules.length)})).catch(()=>
+{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function xa(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(M)!==-1)}function ya(a,b){return u(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=yield wa(w(a.ownerDocument.styleSheets),b);return xa(d)})}
+function za(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}var d=new Set;b(a);return d}function Aa(a,b){return u(function*(){var d=yield ya(a,b),c=za(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>N(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
+function Ba(a,b){return u(function*(){var d=b.m!=null?b.m:b.A?null:yield Aa(a,b);if(d){let c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function Ca(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield L(a,b,!0);yield Ba(e,b);yield P(e,b);v(e,b);return yield ca(e,d,c)})}
+function Da(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield Ca(a,b);e=yield C(e);var f=document.createElement("canvas"),g=f.getContext("2d"),h=b.I||window.devicePixelRatio||1,l=b.j||d,p=b.i||c;f.width=l*h;f.height=p*h;!b.L&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384));
+f.style.width=`${l}`;f.style.height=`${p}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function Ea(a,b={}){return u(function*(){return(yield Da(a,b)).toDataURL()})};const Fa=["gemini.google.com","corp.google.com","proxy.googlers.com"];function V(a){a=Number(a.replace(/px$/,""));return Number.isFinite(a)?a:0}function W(){return document.body.querySelectorAll('[class*="animate"]').length>0}function X(a,b){var d=document.createElement("canvas");d.width=a;d.height=b;return d.toDataURL("image/png")}const Y=X(1,1);
+function Z(a,b){return u(function*(){var d=Math.max(b?b.width:a.offsetWidth,1),c=Math.max(b?b.height:a.offsetHeight,1),e=HTMLCanvasElement.prototype.toDataURL;b&&(HTMLCanvasElement.prototype.toDataURL=function(f,g){var h;if(h=this.isConnected&&a.contains(this)){{let n=this.getBoundingClientRect();if(n.width===0||n.height===0)h=!1;else if(window.getComputedStyle(this).position==="fixed")h=n.bottom>0&&n.top<b.height&&n.right>0&&n.left<b.width;else{h=a.getBoundingClientRect();var l=n.top-h.top,p=n.left-
+h.left,x=n.right-h.left;h=n.bottom-h.top>b.scrollTop&&l<b.scrollTop+b.height&&x>b.scrollLeft&&p<b.scrollLeft+b.width}}h=!h}return h?"data:,":e.call(this,f,g)});try{let f=window.getComputedStyle(a),g=b?`${V(f.marginTop)-b.scrollTop}px`:void 0,h=b?`${V(f.marginLeft)-b.scrollLeft}px`:void 0,l=`${Math.max(a.offsetWidth,d)}px`,p,x=`${Math.max(a.offsetHeight,c+((p=b==null?void 0:b.scrollTop)!=null?p:0))}px`;return yield Ea(a,Object.assign({},{width:d,height:c,j:d,i:c},b?{style:{width:l,height:x,marginTop:g,
+marginLeft:h,marginBlockStart:g,marginInlineStart:h}}:{},{A:!0,filter:n=>{if(n.tagName==="IMG"){let U=n.getAttribute("src");if(!U||U.trim()===""||n.style.display==="none")return!1}return!0},o:Y,h:()=>Y}))}catch(f){return X(d,c)}finally{HTMLCanvasElement.prototype.toDataURL=e}})}
+function Ga(){return u(function*(){var a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
+function Ha(a){return u(function*(){var b={width:window.innerWidth||document.documentElement.clientWidth||document.body.offsetWidth,height:window.innerHeight||document.documentElement.clientHeight||document.body.offsetHeight,scrollTop:window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0,scrollLeft:window.scrollX||document.documentElement.scrollLeft||document.body.scrollLeft||0},d=document.body;if(W()){let c=yield Ga();d=c;document.body.appendChild(c)}b=yield Z(d,b);W()&&
+document.body.removeChild(d);window.parent.postMessage({type:"SEND_SCREENSHOT",image:b,topOffset:0},a.origin)})}function Ia(a){return u(function*(){var b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}window.addEventListener("message",a=>u(function*(){if(Fa.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ha(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ia(a)))}}));
+})();</script><script data-bard-client-injected="true">(function() {
+  // Ensure this script is executed only once
+  if (window.firebaseAuthBridgeScriptLoaded) {
+    return;
+  }
+  window.firebaseAuthBridgeScriptLoaded = true;
+
+  let nextTokenPromiseId = 0;
+
+  // Stores { resolve, reject } for ongoing token requests
+  const pendingTokenPromises = {};
+
+  // Listen for messages from the Host Application
+  window.addEventListener('message', function(event) {
+
+    const messageData = event.data;
+
+  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
+      const { success, token, error, promiseId } = messageData ?? {};
+      if (pendingTokenPromises[promiseId]) {
+        if (success) {
+          pendingTokenPromises[promiseId].resolve(token);
+        } else {
+          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
+        }
+        delete pendingTokenPromises[promiseId];
+      }
+    }
+  });
+
+  // Expose a function for the Generated App to request a new Firebase token
+  window.requestNewFirebaseToken = function() {
+    const currentPromiseId = nextTokenPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingTokenPromises[currentPromiseId] = { resolve, reject };
+    });
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({
+        type: 'REQUEST_NEW_FIREBASE_TOKEN',
+        promiseId: currentPromiseId
+      }, '*');
+    } else {
+      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
+      delete pendingTokenPromises[currentPromiseId];
+    }
+    return promise;
+  };
+})();</script><script data-bard-client-injected="true">
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
+function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
+
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
+let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
+null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
+G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
+16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
+(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
+(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
+url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const OVERLAY_SELECTOR =
+    'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="combobox"]';
+
+  function isVisibleOverlay(element) {
+    if (element.closest('[hidden], [aria-hidden="true"], [inert]')) {
+      return false;
+    }
+    if (window.getComputedStyle(element).visibility === 'hidden') {
+      return false;
+    }
+    for (let cur = element; cur; cur = cur.parentElement) {
+      if (window.getComputedStyle(cur).display === 'none') {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function hasOpenOverlay() {
+    const candidates = document.querySelectorAll(OVERLAY_SELECTOR);
+    for (let i = 0; i < candidates.length; i++) {
+      if (isVisibleOverlay(candidates[i])) {
+        return true;
+      }
+    }
+    try {
+      if (document.querySelector('[popover]:popover-open')) {
+        return true;
+      }
+    } catch (e) {
+      // Ignore engines that do not support :popover-open.
+    }
+    return false;
+  }
+
+  function isNonEmptySearchInput(target) {
+    return (
+      Boolean(target) &&
+      target.tagName === 'INPUT' &&
+      typeof target.type === 'string' &&
+      target.type.toLowerCase() === 'search' &&
+      typeof target.value === 'string' &&
+      target.value.length > 0
+    );
+  }
+
+  function shouldIgnoreEscape(event) {
+    return (
+      event.key !== 'Escape' ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.isComposing ||
+      event.repeat ||
+      event.keyCode === 229 ||
+      isNonEmptySearchInput(event.target)
+    );
+  }
+
+  let shouldIgnoreCaptureState = false;
+
+  window.addEventListener(
+    'keydown',
+    function(event) {
+      if (event.key === 'Escape') {
+        shouldIgnoreCaptureState =
+          hasOpenOverlay() || isNonEmptySearchInput(event.target);
+      }
+    },
+    {capture: true},
+  );
+
+  window.addEventListener('keydown', function(event) {
+    if (
+      shouldIgnoreEscape(event) ||
+      event.defaultPrevented ||
+      shouldIgnoreCaptureState
+    ) {
+      return;
+    }
+    const wasBlockedOnCapture = shouldIgnoreCaptureState;
+    queueMicrotask(function() {
+      if (event.defaultPrevented || wasBlockedOnCapture) {
+        return;
+      }
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({'type': 'escapeKey'}, '*');
+      }
+    });
+  });
+})();</script><script data-bard-client-injected="true">(function() {
+  function normalizeSlug(str) {
+    try {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^p{L}p{N}s_-]/gu, '')
+        .replace(/s+/g, '-');
+    } catch (e) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9s_-]/g, '')
+        .replace(/s+/g, '-');
+    }
+  }
+
+  function findTargetElement(hash) {
+    if (!hash || hash === '#') {
+      return null;
+    }
+    const rawId = hash.startsWith('#') ? hash.slice(1) : hash;
+    let decodedId = rawId;
+    try {
+      decodedId = decodeURIComponent(rawId);
+    } catch (e) {
+      // Ignore URI malformed errors.
+    }
+
+    // 1. Direct ID match (raw and decoded).
+    let target = document.getElementById(rawId) || document.getElementById(decodedId);
+    if (target) {
+      return target;
+    }
+
+    // 2. Name attribute match (<a name="...">).
+    try {
+      if (typeof CSS !== 'undefined' && CSS.escape) {
+        target =
+          document.querySelector('[name="' + CSS.escape(rawId) + '"]') ||
+          document.querySelector('[name="' + CSS.escape(decodedId) + '"]');
+      } else {
+        const namedElements = document.getElementsByName(rawId);
+        if (namedElements && namedElements.length > 0) {
+          return namedElements[0];
+        }
+      }
+    } catch (e) {
+      // Ignore querySelector syntax errors.
+    }
+    if (target) {
+      return target;
+    }
+
+    // 3. Match heading text by slug (for Markdown TOCs where headings lack explicit IDs).
+    const targetSlug = normalizeSlug(decodedId);
+    if (targetSlug) {
+      for (const heading of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+        if (normalizeSlug(heading.textContent || '') === targetSlug) {
+          return heading;
+        }
+      }
+    }
+
+    return null;
+  }
+
+  document.addEventListener('click', function(event) {
+    const target = event.target;
+    const anchor = target && typeof target.closest === 'function' ? target.closest('a') : null;
+    if (!anchor) {
+      return;
+    }
+
+    const href = anchor.getAttribute('href');
+    if (
+      !href ||
+      href.trim().toLowerCase().startsWith('javascript:') ||
+      anchor.hasAttribute('download')
+    ) {
+      return;
+    }
+
+    // Check if the link is an in-page hash / anchor link.
+    if (href.startsWith('#')) {
+      event.preventDefault();
+      const targetElement = findTargetElement(href);
+      if (targetElement) {
+        targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+      }
+      return;
+    }
+
+    // Check if the URL has the same origin/pathname but with a hash.
+    try {
+      const url = new URL(anchor.href, window.location.href);
+      if (
+        url.hash &&
+        url.origin === window.location.origin &&
+        url.pathname === window.location.pathname
+      ) {
+        event.preventDefault();
+        const targetElement = findTargetElement(url.hash);
+        if (targetElement) {
+          targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+        }
+        return;
+      }
+    } catch (e) {
+      // Fall through if URL parsing fails.
+    }
+
+    // For all external or full navigation links, prevent iframe-level navigation
+    // (which breaks in AGSA WebView or sandboxed iframes) and ensure they open
+    // safely in a new tab/window.
+    if (anchor.target !== '_blank') {
+      event.preventDefault();
+      window.open(anchor.href, '_blank', 'noopener,noreferrer');
+    }
+  }, {capture: true});
+})();</script><script data-bard-client-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Döner Ustası - 3D Sokak Lezzetleri</title>
+    <link rel="manifest" id="pwaManifest">
+    <meta name="theme-color" content="#b91c1c">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Three.js (3D Döner Ocağı, Oda ve Çevre) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
+    <!-- Tone.js (Ses Efektleri) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js" crossorigin="anonymous"></script>
+    <!-- Google Fonts: Fredoka & Nunito -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@600;700;800&amp;display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #fef3c7;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            70% { transform: scale(1.04); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        .btn-press:active:not(:disabled) {
+            transform: translateY(3px);
+        }
+        #threeContainer canvas {
+            width: 100% !important;
+            height: 100% !important;
+            display: block;
+            border-radius: 0.75rem;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.inset-x-0{left:0px;right:0px}.-bottom-1{bottom:-0.25rem}.-right-1{right:-0.25rem}.bottom-0{bottom:0px}.bottom-16{bottom:4rem}.bottom-2{bottom:0.5rem}.left-1\/2{left:50%}.left-2{left:0.5rem}.right-2{right:0.5rem}.top-0{top:0px}.top-2{top:0.5rem}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-2{margin-top:0.5rem;margin-bottom:0.5rem}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mt-1{margin-top:0.25rem}.mt-3{margin-top:0.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-14{height:3.5rem}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-3{height:0.75rem}.h-56{height:14rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-full{height:100%}.max-h-36{max-height:9rem}.max-h-\[85vh\]{max-height:85vh}.min-h-screen{min-height:100vh}.min-h-\[68px\]{min-height:68px}.w-14{width:3.5rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.max-w-6xl{max-width:72rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-grab{cursor:grab}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b-4{border-bottom-width:4px}.border-t{border-top-width:1px}.border-t-2{border-top-width:2px}.border-dashed{border-style:dashed}.border-amber-100{--tw-border-opacity:1;border-color:rgb(254 243 199 / var(--tw-border-opacity, 1))}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-amber-300\/40{border-color:rgb(252 211 77 / 0.4)}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36 / var(--tw-border-opacity, 1))}.border-amber-400\/40{border-color:rgb(251 191 36 / 0.4)}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11 / var(--tw-border-opacity, 1))}.border-amber-600{--tw-border-opacity:1;border-color:rgb(217 119 6 / var(--tw-border-opacity, 1))}.border-amber-700{--tw-border-opacity:1;border-color:rgb(180 83 9 / var(--tw-border-opacity, 1))}.border-amber-800{--tw-border-opacity:1;border-color:rgb(146 64 14 / var(--tw-border-opacity, 1))}.border-emerald-400\/40{border-color:rgb(52 211 153 / 0.4)}.border-emerald-800{--tw-border-opacity:1;border-color:rgb(6 95 70 / var(--tw-border-opacity, 1))}.border-gray-300{--tw-border-opacity:1;border-color:rgb(209 213 219 / var(--tw-border-opacity, 1))}.border-green-300{--tw-border-opacity:1;border-color:rgb(134 239 172 / var(--tw-border-opacity, 1))}.border-lime-400{--tw-border-opacity:1;border-color:rgb(163 230 53 / var(--tw-border-opacity, 1))}.border-orange-300{--tw-border-opacity:1;border-color:rgb(253 186 116 / var(--tw-border-opacity, 1))}.border-orange-400{--tw-border-opacity:1;border-color:rgb(251 146 60 / var(--tw-border-opacity, 1))}.border-purple-300{--tw-border-opacity:1;border-color:rgb(216 180 254 / var(--tw-border-opacity, 1))}.border-red-200{--tw-border-opacity:1;border-color:rgb(254 202 202 / var(--tw-border-opacity, 1))}.border-red-300{--tw-border-opacity:1;border-color:rgb(252 165 165 / var(--tw-border-opacity, 1))}.border-red-400{--tw-border-opacity:1;border-color:rgb(248 113 113 / var(--tw-border-opacity, 1))}.border-red-800{--tw-border-opacity:1;border-color:rgb(153 27 27 / var(--tw-border-opacity, 1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(253 164 175 / var(--tw-border-opacity, 1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.border-sky-300{--tw-border-opacity:1;border-color:rgb(125 211 252 / var(--tw-border-opacity, 1))}.border-sky-300\/60{border-color:rgb(125 211 252 / 0.6)}.border-sky-400{--tw-border-opacity:1;border-color:rgb(56 189 248 / var(--tw-border-opacity, 1))}.border-sky-500{--tw-border-opacity:1;border-color:rgb(14 165 233 / var(--tw-border-opacity, 1))}.border-stone-300{--tw-border-opacity:1;border-color:rgb(214 211 209 / var(--tw-border-opacity, 1))}.border-stone-700{--tw-border-opacity:1;border-color:rgb(68 64 60 / var(--tw-border-opacity, 1))}.border-yellow-500{--tw-border-opacity:1;border-color:rgb(234 179 8 / var(--tw-border-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-100\/90{background-color:rgb(254 243 199 / 0.9)}.bg-amber-200{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.bg-amber-200\/70{background-color:rgb(253 230 138 / 0.7)}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-amber-500\/20{background-color:rgb(245 158 11 / 0.2)}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.bg-amber-900\/85{background-color:rgb(120 53 15 / 0.85)}.bg-amber-900\/90{background-color:rgb(120 53 15 / 0.9)}.bg-amber-950{--tw-bg-opacity:1;background-color:rgb(69 26 3 / var(--tw-bg-opacity, 1))}.bg-amber-950\/60{background-color:rgb(69 26 3 / 0.6)}.bg-black\/65{background-color:rgb(0 0 0 / 0.65)}.bg-black\/75{background-color:rgb(0 0 0 / 0.75)}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-emerald-950\/70{background-color:rgb(2 44 34 / 0.7)}.bg-gray-200{--tw-bg-opacity:1;background-color:rgb(229 231 235 / var(--tw-bg-opacity, 1))}.bg-green-50{--tw-bg-opacity:1;background-color:rgb(240 253 244 / var(--tw-bg-opacity, 1))}.bg-lime-50{--tw-bg-opacity:1;background-color:rgb(247 254 231 / var(--tw-bg-opacity, 1))}.bg-orange-100{--tw-bg-opacity:1;background-color:rgb(255 237 213 / var(--tw-bg-opacity, 1))}.bg-orange-50{--tw-bg-opacity:1;background-color:rgb(255 247 237 / var(--tw-bg-opacity, 1))}.bg-orange-600{--tw-bg-opacity:1;background-color:rgb(234 88 12 / var(--tw-bg-opacity, 1))}.bg-purple-50{--tw-bg-opacity:1;background-color:rgb(250 245 255 / var(--tw-bg-opacity, 1))}.bg-red-100{--tw-bg-opacity:1;background-color:rgb(254 226 226 / var(--tw-bg-opacity, 1))}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.bg-red-50\/90{background-color:rgb(254 242 242 / 0.9)}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68 / var(--tw-bg-opacity, 1))}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.bg-red-900\/60{background-color:rgb(127 29 29 / 0.6)}.bg-red-900\/70{background-color:rgb(127 29 29 / 0.7)}.bg-red-900\/85{background-color:rgb(127 29 29 / 0.85)}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-sky-600{--tw-bg-opacity:1;background-color:rgb(2 132 199 / var(--tw-bg-opacity, 1))}.bg-stone-100{--tw-bg-opacity:1;background-color:rgb(245 245 244 / var(--tw-bg-opacity, 1))}.bg-stone-200{--tw-bg-opacity:1;background-color:rgb(231 229 228 / var(--tw-bg-opacity, 1))}.bg-stone-700{--tw-bg-opacity:1;background-color:rgb(68 64 60 / var(--tw-bg-opacity, 1))}.bg-stone-950{--tw-bg-opacity:1;background-color:rgb(12 10 9 / var(--tw-bg-opacity, 1))}.bg-stone-950\/70{background-color:rgb(12 10 9 / 0.7)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/20{background-color:rgb(255 255 255 / 0.2)}.bg-amber-50\/70{background-color:rgb(255 251 235 / 0.7)}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-amber-100{--tw-gradient-from:#fef3c7 var(--tw-gradient-from-position);--tw-gradient-to:rgb(254 243 199 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-amber-500{--tw-gradient-from:#f59e0b var(--tw-gradient-from-position);--tw-gradient-to:rgb(245 158 11 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-amber-600{--tw-gradient-from:#d97706 var(--tw-gradient-from-position);--tw-gradient-to:rgb(217 119 6 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-600{--tw-gradient-from:#059669 var(--tw-gradient-from-position);--tw-gradient-to:rgb(5 150 105 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-orange-500{--tw-gradient-from:#f97316 var(--tw-gradient-from-position);--tw-gradient-to:rgb(249 115 22 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-red-600{--tw-gradient-from:#dc2626 var(--tw-gradient-from-position);--tw-gradient-to:rgb(220 38 38 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-red-700{--tw-gradient-from:#b91c1c var(--tw-gradient-from-position);--tw-gradient-to:rgb(185 28 28 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-stone-800{--tw-gradient-from:#292524 var(--tw-gradient-from-position);--tw-gradient-to:rgb(41 37 36 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-orange-50{--tw-gradient-to:rgb(255 247 237 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #fff7ed var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-red-600{--tw-gradient-to:rgb(220 38 38 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #dc2626 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-amber-200{--tw-gradient-to:#fde68a var(--tw-gradient-to-position)}.to-green-500{--tw-gradient-to:#22c55e var(--tw-gradient-to-position)}.to-orange-500{--tw-gradient-to:#f97316 var(--tw-gradient-to-position)}.to-orange-600{--tw-gradient-to:#ea580c var(--tw-gradient-to-position)}.to-red-500{--tw-gradient-to:#ef4444 var(--tw-gradient-to-position)}.to-red-600{--tw-gradient-to:#dc2626 var(--tw-gradient-to-position)}.to-stone-900{--tw-gradient-to:#1c1917 var(--tw-gradient-to-position)}.to-yellow-400{--tw-gradient-to:#facc15 var(--tw-gradient-to-position)}.p-0\.5{padding:0.125rem}.p-1\.5{padding:0.375rem}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.pb-16{padding-bottom:4rem}.pt-2\.5{padding-top:0.625rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-5xl{font-size:3rem;line-height:1}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-amber-100{--tw-text-opacity:1;color:rgb(254 243 199 / var(--tw-text-opacity, 1))}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128 / var(--tw-text-opacity, 1))}.text-orange-700{--tw-text-opacity:1;color:rgb(194 65 12 / var(--tw-text-opacity, 1))}.text-orange-800{--tw-text-opacity:1;color:rgb(154 52 18 / var(--tw-text-opacity, 1))}.text-orange-950{--tw-text-opacity:1;color:rgb(67 20 7 / var(--tw-text-opacity, 1))}.text-red-200{--tw-text-opacity:1;color:rgb(254 202 202 / var(--tw-text-opacity, 1))}.text-red-300{--tw-text-opacity:1;color:rgb(252 165 165 / var(--tw-text-opacity, 1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113 / var(--tw-text-opacity, 1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28 / var(--tw-text-opacity, 1))}.text-red-800{--tw-text-opacity:1;color:rgb(153 27 27 / var(--tw-text-opacity, 1))}.text-red-900{--tw-text-opacity:1;color:rgb(127 29 29 / var(--tw-text-opacity, 1))}.text-red-950{--tw-text-opacity:1;color:rgb(69 10 10 / var(--tw-text-opacity, 1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133 / var(--tw-text-opacity, 1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110 / var(--tw-text-opacity, 1))}.text-sky-950{--tw-text-opacity:1;color:rgb(8 47 73 / var(--tw-text-opacity, 1))}.text-stone-200{--tw-text-opacity:1;color:rgb(231 229 228 / var(--tw-text-opacity, 1))}.text-stone-300{--tw-text-opacity:1;color:rgb(214 211 209 / var(--tw-text-opacity, 1))}.text-stone-400{--tw-text-opacity:1;color:rgb(168 162 158 / var(--tw-text-opacity, 1))}.text-stone-500{--tw-text-opacity:1;color:rgb(120 113 108 / var(--tw-text-opacity, 1))}.text-stone-700{--tw-text-opacity:1;color:rgb(68 64 60 / var(--tw-text-opacity, 1))}.text-stone-800{--tw-text-opacity:1;color:rgb(41 37 36 / var(--tw-text-opacity, 1))}.text-stone-900{--tw-text-opacity:1;color:rgb(28 25 23 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgb(0 0 0 / 0.1)) drop-shadow(0 1px 1px rgb(0 0 0 / 0.06));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-100{transition-duration:100ms}.duration-200{transition-duration:200ms}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-300:hover{--tw-bg-opacity:1;background-color:rgb(252 211 77 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-400:hover{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-500:hover{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-500\/40:hover{background-color:rgb(245 158 11 / 0.4)}.hover\:bg-amber-800:hover{--tw-bg-opacity:1;background-color:rgb(146 64 14 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.hover\:bg-green-100:hover{--tw-bg-opacity:1;background-color:rgb(220 252 231 / var(--tw-bg-opacity, 1))}.hover\:bg-lime-100:hover{--tw-bg-opacity:1;background-color:rgb(236 252 203 / var(--tw-bg-opacity, 1))}.hover\:bg-orange-200:hover{--tw-bg-opacity:1;background-color:rgb(254 215 170 / var(--tw-bg-opacity, 1))}.hover\:bg-orange-500:hover{--tw-bg-opacity:1;background-color:rgb(249 115 22 / var(--tw-bg-opacity, 1))}.hover\:bg-purple-100:hover{--tw-bg-opacity:1;background-color:rgb(243 232 255 / var(--tw-bg-opacity, 1))}.hover\:bg-red-100:hover{--tw-bg-opacity:1;background-color:rgb(254 226 226 / var(--tw-bg-opacity, 1))}.hover\:bg-red-200:hover{--tw-bg-opacity:1;background-color:rgb(254 202 202 / var(--tw-bg-opacity, 1))}.hover\:bg-red-50:hover{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.hover\:bg-red-500:hover{--tw-bg-opacity:1;background-color:rgb(239 68 68 / var(--tw-bg-opacity, 1))}.hover\:bg-red-800:hover{--tw-bg-opacity:1;background-color:rgb(153 27 27 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-100:hover{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-500:hover{--tw-bg-opacity:1;background-color:rgb(14 165 233 / var(--tw-bg-opacity, 1))}.hover\:bg-stone-300:hover{--tw-bg-opacity:1;background-color:rgb(214 211 209 / var(--tw-bg-opacity, 1))}.hover\:from-amber-400:hover{--tw-gradient-from:#fbbf24 var(--tw-gradient-from-position);--tw-gradient-to:rgb(251 191 36 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-amber-500:hover{--tw-gradient-from:#f59e0b var(--tw-gradient-from-position);--tw-gradient-to:rgb(245 158 11 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-emerald-500:hover{--tw-gradient-from:#10b981 var(--tw-gradient-from-position);--tw-gradient-to:rgb(16 185 129 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-orange-400:hover{--tw-gradient-from:#fb923c var(--tw-gradient-from-position);--tw-gradient-to:rgb(251 146 60 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-red-500:hover{--tw-gradient-from:#ef4444 var(--tw-gradient-from-position);--tw-gradient-to:rgb(239 68 68 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-green-400:hover{--tw-gradient-to:#4ade80 var(--tw-gradient-to-position)}.hover\:to-orange-400:hover{--tw-gradient-to:#fb923c var(--tw-gradient-to-position)}.hover\:to-red-400:hover{--tw-gradient-to:#f87171 var(--tw-gradient-to-position)}.hover\:to-red-500:hover{--tw-gradient-to:#ef4444 var(--tw-gradient-to-position)}.focus\:border-orange-500:focus{--tw-border-opacity:1;border-color:rgb(249 115 22 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:cursor-grabbing:active{cursor:grabbing}.disabled\:bg-gray-300:disabled{--tw-bg-opacity:1;background-color:rgb(209 213 219 / var(--tw-bg-opacity, 1))}.disabled\:text-gray-500:disabled{--tw-text-opacity:1;color:rgb(107 114 128 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:h-16{height:4rem}.sm\:h-64{height:16rem}.sm\:w-16{width:4rem}.sm\:w-44{width:11rem}.sm\:w-auto{width:auto}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:gap-2{gap:0.5rem}.sm\:p-4{padding:1rem}.sm\:p-6{padding:1.5rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}}@media (min-width: 768px){.md\:col-span-5{grid-column:span 5 / span 5}.md\:col-span-7{grid-column:span 7 / span 7}.md\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}}</style><script src="https://apis.google.com/js/api.js?onload=__iframefcb716189" type="text/javascript" charset="UTF-8" gapi_processed="true"></script></head>
+<body class="min-h-screen flex flex-col justify-between text-amber-950 bg-gradient-to-b from-amber-100 via-orange-50 to-amber-200 pb-16">
+
+    <!-- Üst Bilgi Çubuğu (Header) -->
+    <header class="bg-gradient-to-r from-red-700 via-red-600 to-orange-600 text-white shadow-lg border-b-4 border-amber-400 sticky top-0 z-20">
+        <div class="max-w-6xl mx-auto px-3 py-2 flex flex-wrap justify-between items-center gap-2">
+            <!-- Dükkan Adı & Seviye -->
+            <div class="flex items-center gap-2">
+                <span class="text-2xl sm:text-3xl bg-white/20 p-1.5 rounded-xl shadow-inner">🥙</span>
+                <div>
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <h1 id="shopNameHeader" class="text-base sm:text-xl font-bold tracking-wide drop-shadow">Can usta</h1>
+                        <span id="rankBadge" class="bg-amber-950/60 text-amber-200 text-[10px] sm:text-xs font-extrabold px-2 py-0.5 rounded-full border border-amber-400/40">Lv.1 • Gün 1 (Çırak)</span>
+                        <span id="cloudStatusBadge" class="bg-emerald-950/70 text-emerald-300 text-[10px] font-bold px-2 py-0.5 rounded-full border border-emerald-400/40">☁️ Oto-Kayıt</span>
+                    </div>
+                    <p class="text-[11px] text-amber-200 font-semibold">3D Dükkan &amp; Sokak Lezzetleri</p>
+                </div>
+            </div>
+            
+            <!-- Sağ Kontroller: Market, Dışarı, Tam Ekran, Kasa, Süre -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <button type="button" id="openShopBtn" class="bg-amber-400 hover:bg-amber-300 text-amber-950 font-display font-bold px-2.5 py-1.5 rounded-xl border-2 border-amber-200 shadow btn-press text-xs sm:text-sm flex items-center gap-1">
+                    <span>🏪</span> <span class="hidden sm:inline">Market</span>
+                </button>
+                <button type="button" id="outsideBtn" class="bg-sky-600 hover:bg-sky-500 text-white font-display font-bold px-2.5 py-1.5 rounded-xl border-2 border-sky-300/60 shadow btn-press text-xs sm:text-sm flex items-center gap-1" title="Dışarı Çık / Mola">
+                    <span>🚪</span> <span class="hidden sm:inline">Dışarı</span>
+                </button>
+                <button type="button" id="fullscreenBtn" class="bg-red-900/70 hover:bg-red-800 text-amber-100 font-bold px-2.5 py-1.5 rounded-xl border border-amber-400/40 shadow btn-press text-xs sm:text-sm" title="Tam Ekran">
+                    ⛶
+                </button>
+                <div class="bg-red-900/60 px-2.5 py-1 rounded-xl border border-amber-300/40 text-center">
+                    <span class="text-[9px] uppercase tracking-wider text-amber-200 block font-bold">Kasa</span>
+                    <span id="scoreDisplay" class="text-sm sm:text-lg font-display font-bold text-amber-300">212 TL</span>
+                </div>
+                <div class="bg-red-900/60 px-2.5 py-1 rounded-xl border border-amber-300/40 text-center">
+                    <span class="text-[9px] uppercase tracking-wider text-amber-200 block font-bold">Süre</span>
+                    <span id="timerDisplay" class="text-sm sm:text-lg font-display font-bold text-white">64s</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Ana Oyun Alanı -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-3 py-3 flex flex-col gap-3">
+        
+        <!-- Üst Bölüm: Müşteri & Sipariş Kartı -->
+        <section id="customerCard" class="bg-white rounded-2xl shadow-md border-4 border-yellow-500 p-3 sm:p-4 relative overflow-hidden transition-all bg-amber-50/70">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+                <!-- Müşteri Bilgisi ve Sabır Çubuğu -->
+                <div class="flex items-center gap-3 w-full sm:w-auto">
+                    <div id="customerAvatar" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-amber-100 border-4 border-amber-400 flex items-center justify-center text-3xl shadow-inner shrink-0 relative">🧐<span id="customerMood" class="absolute -bottom-1 -right-1 text-base bg-white rounded-full p-0.5 shadow">😊</span>
+                    </div>
+                    <div class="flex-grow sm:w-44">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <h2 id="customerName" class="text-base sm:text-lg font-bold text-amber-900 leading-tight">Gurme Vedat Bey</h2>
+                            <span id="vipBadge" class="bg-gradient-to-r from-amber-500 to-yellow-400 text-amber-950 text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow">👑 VIP 3X</span>
+                        </div>
+                        <p class="text-[11px] font-bold text-amber-700 mb-1">Sabır Durumu:</p>
+                        <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden border border-gray-300">
+                            <div id="patienceBar" class="bg-emerald-500 h-full transition-all duration-100 rounded-full" style="width: 65.332%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- İstenen Sipariş Balonu -->
+                <div class="flex-grow w-full bg-amber-50 rounded-xl p-2.5 border-2 border-dashed border-amber-400">
+                    <div class="flex justify-between items-center mb-1.5">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800">İstenen Sipariş:</span>
+                        <span class="text-[11px] font-extrabold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">Tutar: <span id="orderValueDisplay">450 TL (3X VIP)</span></span>
+                    </div>
+                    <div id="orderItemsContainer" class="flex flex-wrap gap-1.5"><span class="bg-white border border-amber-300 px-2.5 py-1 rounded-lg font-bold text-xs text-amber-950 shadow-sm flex items-center gap-1 animate-pop"><span>🌯</span> <span>Lavaş</span></span><span class="bg-white border border-amber-300 px-2.5 py-1 rounded-lg font-bold text-xs text-amber-950 shadow-sm flex items-center gap-1 animate-pop"><span>🍗</span> <span>Tavuk Döner</span></span><span class="bg-white border border-amber-300 px-2.5 py-1 rounded-lg font-bold text-xs text-amber-950 shadow-sm flex items-center gap-1 animate-pop"><span>🥒</span> <span>Turşu</span></span><span class="bg-white border border-amber-300 px-2.5 py-1 rounded-lg font-bold text-xs text-amber-950 shadow-sm flex items-center gap-1 animate-pop"><span>🥛</span> <span>Ayran</span></span></div>
+                </div>
+            </div>
+
+            <!-- Moto Kurye Sipariş Bandı -->
+            <div id="courierSection" class="hidden mt-3 pt-2.5 border-t-2 border-dashed border-red-300 bg-red-50/90 rounded-xl p-2.5 flex flex-col sm:flex-row items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">🛵</span>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-extrabold text-red-800 uppercase">Merkez Kurye Siparişi!</span>
+                            <span id="courierTimerBadge" class="bg-red-600 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">30s</span>
+                        </div>
+                        <div id="courierOrderItems" class="flex flex-wrap gap-1 mt-1"></div>
+                    </div>
+                </div>
+                <button type="button" id="sendCourierBtn" class="w-full sm:w-auto bg-red-600 hover:bg-red-500 text-white font-display font-bold px-4 py-2 rounded-xl shadow btn-press text-xs shrink-0">
+                    📦 Kuryeye Teslim Et (2X Kazanç)
+                </button>
+            </div>
+        </section>
+
+        <!-- Orta ve Alt Bölüm: 3D Döner Ocağı & Hazırlık Tezgahı -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 flex-grow">
+            
+            <!-- Sol Sütun: 3D Döner Ocağı, Dükkan Odası & Çevre -->
+            <section class="md:col-span-5 bg-gradient-to-b from-stone-800 to-stone-900 text-white rounded-2xl p-3.5 shadow-lg border-4 border-stone-700 flex flex-col justify-between items-center relative">
+                <div class="w-full flex justify-between items-center text-xs font-bold text-stone-300">
+                    <span>🔥 3D DÖNER OCAĞI &amp; ODA</span>
+                    <button type="button" id="cameraViewToggle" class="text-[11px] bg-amber-500/20 hover:bg-amber-500/40 text-amber-300 border border-amber-400/40 px-2 py-0.5 rounded transition">
+                        🎥 Oda / Sokak
+                    </button>
+                </div>
+
+                <!-- 3D Sahne Alanı (Three.js Canvas) -->
+                <div id="threeContainer" class="w-full h-56 sm:h-64 my-2 rounded-xl overflow-hidden bg-stone-950 border border-stone-700 relative cursor-grab active:cursor-grabbing">
+                    <div class="absolute top-2 left-2 text-[10px] font-bold bg-red-900/85 text-red-200 px-2 py-0.5 rounded pointer-events-none z-10">🥩 Et Şişi</div>
+                    <div class="absolute top-2 right-2 text-[10px] font-bold bg-amber-900/85 text-amber-200 px-2 py-0.5 rounded pointer-events-none z-10">🍗 Tavuk Şişi</div>
+                    <div class="absolute bottom-2 left-2 text-[10px] font-bold bg-black/65 text-stone-200 px-2 py-0.5 rounded pointer-events-none z-10">🔄 Sürükle &amp; Çevir</div>
+                </div>
+
+                <!-- Et & Tavuk Kesme Butonları -->
+                <div class="w-full grid grid-cols-2 gap-2">
+                    <div class="bg-stone-950/70 p-2 rounded-xl border border-stone-700">
+                        <div class="flex justify-between text-[11px] font-bold mb-1">
+                            <span class="text-red-300">Et Stok:</span>
+                            <span id="meatCountText" class="text-red-400">2/5</span>
+                        </div>
+                        <div class="w-full bg-stone-700 h-2 rounded-full overflow-hidden mb-2">
+                            <div id="meatStockBar" class="bg-red-500 h-full transition-all duration-200" style="width: 40%;"></div>
+                        </div>
+                        <button type="button" id="sliceMeatBtn" class="w-full py-2.5 bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white font-display font-bold text-xs sm:text-sm rounded-xl shadow btn-press flex items-center justify-center gap-1 border-b-4 border-red-800">
+                            <span>🔪</span> <span>ET KES</span>
+                        </button>
+                    </div>
+
+                    <div class="bg-stone-950/70 p-2 rounded-xl border border-stone-700">
+                        <div class="flex justify-between text-[11px] font-bold mb-1">
+                            <span class="text-amber-300">Tavuk Stok:</span>
+                            <span id="chickenCountText" class="text-amber-400">1/5</span>
+                        </div>
+                        <div class="w-full bg-stone-700 h-2 rounded-full overflow-hidden mb-2">
+                            <div id="chickenStockBar" class="bg-amber-500 h-full transition-all duration-200" style="width: 20%;"></div>
+                        </div>
+                        <button type="button" id="sliceChickenBtn" class="w-full py-2.5 bg-gradient-to-r from-amber-600 to-orange-500 hover:from-amber-500 hover:to-orange-400 text-white font-display font-bold text-xs sm:text-sm rounded-xl shadow btn-press flex items-center justify-center gap-1 border-b-4 border-amber-800">
+                            <span>🔪</span> <span>TAVUK KES</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sağ Sütun: Hazırlık Tezgahı ve Malzemeler -->
+            <section class="md:col-span-7 bg-white rounded-2xl p-3.5 shadow-md border-4 border-amber-300 flex flex-col justify-between gap-2.5">
+                
+                <!-- Hazırlanan Tabak / Tepsi -->
+                <div>
+                    <div class="flex justify-between items-center mb-1">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-extrabold uppercase text-amber-900">🍽️ Hazırlama Tezgahı</span>
+                            <span id="toastedBadge" class="hidden bg-orange-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">🔥 Kızarmış</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" id="toastBtn" class="text-xs font-bold bg-orange-100 text-orange-800 hover:bg-orange-200 px-2.5 py-1 rounded-lg border border-orange-300 transition">
+                                🔥 Tost / Isıt
+                            </button>
+                            <button type="button" id="clearTrayBtn" class="text-xs font-bold text-red-600 hover:bg-red-50 px-2 py-1 rounded-lg border border-red-200 transition">
+                                🗑️ Çöpe At
+                            </button>
+                        </div>
+                    </div>
+                    <div id="prepTray" class="min-h-[68px] bg-amber-50 rounded-xl border-2 border-amber-300 p-2 flex flex-wrap items-center gap-1.5 shadow-inner"><span class="text-amber-400 text-xs font-semibold italic w-full text-center">Önce Lavaş, Ekmek veya İskender seçin...</span></div>
+                </div>
+
+                <!-- Taban Seçimi -->
+                <div>
+                    <span class="text-[11px] font-extrabold uppercase text-amber-800 block mb-1">1. Taban Seç:</span>
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <button type="button" data-item="lavas" data-type="base" class="ingredient-btn bg-amber-100 hover:bg-amber-200 border-2 border-amber-400 rounded-xl p-2 flex items-center justify-center gap-1.5 font-bold text-xs sm:text-sm btn-press transition">
+                            <span class="text-lg">🌯</span> <span>Lavaş</span>
+                        </button>
+                        <button type="button" data-item="ekmek" data-type="base" class="ingredient-btn bg-amber-100 hover:bg-amber-200 border-2 border-amber-400 rounded-xl p-2 flex items-center justify-center gap-1.5 font-bold text-xs sm:text-sm btn-press transition">
+                            <span class="text-lg">🥖</span> <span>Ekmek</span>
+                        </button>
+                        <button type="button" data-item="iskender" data-type="base" class="ingredient-btn bg-red-100 hover:bg-red-200 border-2 border-red-400 text-red-950 rounded-xl p-2 flex items-center justify-center gap-1.5 font-bold text-xs sm:text-sm btn-press transition">
+                            <span class="text-lg">🍛</span> <span>İskender</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Döner Et & Tavuk + Ücretsiz Garnitürler -->
+                <div>
+                    <span class="text-[11px] font-extrabold uppercase text-amber-800 block mb-1">2. Döner &amp; Ücretsiz Garnitürler:</span>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                        <button type="button" id="addMeatBtn" data-item="et" data-type="protein" class="ingredient-btn bg-red-100 hover:bg-red-200 border-2 border-red-400 text-red-900 rounded-xl p-1.5 flex flex-col items-center font-bold text-xs btn-press transition">
+                            <span class="text-lg">🥩</span>
+                            <span>Et Döner</span>
+                            <span class="text-[10px] font-extrabold text-red-700">180 TL</span>
+                        </button>
+                        <button type="button" id="addChickenBtn" data-item="tavuk" data-type="protein" class="ingredient-btn bg-amber-100 hover:bg-amber-200 border-2 border-amber-500 text-amber-900 rounded-xl p-1.5 flex flex-col items-center font-bold text-xs btn-press transition">
+                            <span class="text-lg">🍗</span>
+                            <span>Tavuk Döner</span>
+                            <span class="text-[10px] font-extrabold text-amber-700">125 TL</span>
+                        </button>
+                        <button type="button" data-item="domates" data-type="topping" class="ingredient-btn bg-rose-50 hover:bg-rose-100 border-2 border-rose-300 rounded-xl p-1.5 flex flex-col items-center font-bold text-xs btn-press transition">
+                            <span class="text-lg">🍅</span>
+                            <span>Domates</span>
+                            <span class="text-[10px] font-extrabold text-emerald-700">Ücretsiz</span>
+                        </button>
+                        <button type="button" data-item="maydanoz" data-type="topping" class="ingredient-btn bg-green-50 hover:bg-green-100 border-2 border-green-300 rounded-xl p-1.5 flex flex-col items-center font-bold text-xs btn-press transition">
+                            <span class="text-lg">🌿</span>
+                            <span>Maydanoz</span>
+                            <span class="text-[10px] font-extrabold text-emerald-700">Ücretsiz</span>
+                        </button>
+                        <button type="button" data-item="sogan" data-type="topping" class="ingredient-btn bg-purple-50 hover:bg-purple-100 border-2 border-purple-300 rounded-xl p-1.5 flex flex-col items-center font-bold text-xs btn-press transition">
+                            <span class="text-lg">🧅</span>
+                            <span>Soğan</span>
+                            <span class="text-[10px] font-extrabold text-emerald-700">Ücretsiz</span>
+                        </button>
+                        <button type="button" data-item="tursu" data-type="topping" class="ingredient-btn bg-lime-50 hover:bg-lime-100 border-2 border-lime-400 rounded-xl p-1.5 flex flex-col items-center font-bold text-xs btn-press transition">
+                            <span class="text-lg">🥒</span>
+                            <span>Turşu</span>
+                            <span class="text-[10px] font-extrabold text-emerald-700">Ücretsiz</span>
+                        </button>
+                        <button type="button" data-item="acisos" data-type="topping" class="ingredient-btn bg-red-50 hover:bg-red-100 border-2 border-red-300 rounded-xl p-1.5 flex flex-col items-center font-bold text-xs btn-press transition">
+                            <span class="text-lg">🌶️</span>
+                            <span>Acı Sos</span>
+                            <span class="text-[10px] font-extrabold text-emerald-700">Ücretsiz</span>
+                        </button>
+                        <button type="button" id="btn-patates" data-item="patates" data-type="topping" class="ingredient-btn bg-stone-100 border-2 border-stone-300 text-stone-400 rounded-xl p-1.5 flex flex-col items-center font-bold text-xs btn-press transition">
+                            <span class="text-lg">🍟</span>
+                            <span>Patates</span>
+                            <span id="price-patates" class="text-[10px] font-extrabold">🔒 Market</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- İçecekler -->
+                <div>
+                    <span class="text-[11px] font-extrabold uppercase text-amber-800 block mb-1">3. İçecek Ekle:</span>
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <button type="button" data-item="ayran" data-type="drink" class="ingredient-btn bg-sky-50 hover:bg-sky-100 border-2 border-sky-300 rounded-xl p-1.5 flex items-center justify-center gap-1 font-bold text-xs btn-press transition">
+                            <span class="text-base">🥛</span> <span>Ayran (25 TL)</span>
+                        </button>
+                        <button type="button" id="btn-salgam" data-item="salgam" data-type="drink" class="ingredient-btn bg-stone-100 border-2 border-stone-300 text-stone-400 rounded-xl p-1.5 flex items-center justify-center gap-1 font-bold text-xs btn-press transition">
+                            <span class="text-base">🍷</span> <span id="label-salgam">🔒 Şalgam</span>
+                        </button>
+                        <button type="button" id="btn-kola" data-item="kola" data-type="drink" class="ingredient-btn bg-stone-100 border-2 border-stone-300 text-stone-400 rounded-xl p-1.5 flex items-center justify-center gap-1 font-bold text-xs btn-press transition">
+                            <span class="text-base">🥤</span> <span id="label-kola">🔒 Kola</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Servis Et Butonu -->
+                <button type="button" id="serveBtn" class="w-full py-3 bg-gradient-to-r from-emerald-600 to-green-500 hover:from-emerald-500 hover:to-green-400 text-white font-display font-bold text-base sm:text-lg rounded-xl shadow-lg btn-press border-b-4 border-emerald-800 flex items-center justify-center gap-2">
+                    <span>🛎️</span> <span>SİPARİŞİ SERVİS ET</span>
+                </button>
+            </section>
+        </div>
+    </main>
+
+    <!-- Alt Sabit Menü Çubuğu: Ayarlar, Profil, İndir -->
+    <nav class="fixed bottom-0 inset-x-0 bg-amber-950 text-amber-100 border-t-2 border-amber-500 shadow-2xl z-30">
+        <div class="max-w-6xl mx-auto px-3 py-1.5 grid grid-cols-3 gap-2">
+            <button type="button" id="navSettingsBtn" class="py-2 px-3 bg-amber-900/90 hover:bg-amber-800 rounded-xl font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 border border-amber-700 active:scale-95 transition">
+                <span>⚙️</span> <span>Ayarlar</span>
+            </button>
+            <button type="button" id="navProfileBtn" class="py-2 px-3 bg-amber-900/90 hover:bg-amber-800 rounded-xl font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 border border-amber-700 active:scale-95 transition">
+                <span>👤</span> <span>Profil (Lv.<span id="navLevelText">1</span>)</span>
+            </button>
+            <button type="button" id="navDownloadBtn" class="py-2 px-3 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-amber-950 rounded-xl font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow active:scale-95 transition">
+                <span>⬇️</span> <span>İndir</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Oyun İndirme Modalı -->
+    <div id="downloadModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-amber-50 border-4 border-amber-500 rounded-3xl max-w-sm w-full p-5 shadow-2xl text-center">
+            <div class="text-5xl mb-2">🥙</div>
+            <h2 class="text-2xl font-display font-bold text-amber-900 mb-1">Oyun İndir</h2>
+            <p class="text-xs text-amber-800 font-semibold mb-4">
+                Oyunu cihazına indir. Kasan, levelin ve tüm eşyaların otomatik kayıtlı kalır.
+            </p>
+            <div class="space-y-2.5">
+                <button type="button" id="downloadGameBtn" class="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-green-500 hover:from-emerald-500 hover:to-green-400 text-white font-display font-bold text-base rounded-xl shadow active:scale-95 transition flex items-center justify-center gap-2">
+                    <span>📱</span> <span>Uygulama Dosyasını İndir</span>
+                </button>
+                <button type="button" id="shareGameBtn" class="w-full py-2.5 bg-sky-600 hover:bg-sky-500 text-white font-display font-bold text-sm rounded-xl shadow active:scale-95 transition flex items-center justify-center gap-2">
+                    <span>📤</span> <span>Dosyayı Paylaş / Kaydet</span>
+                </button>
+            </div>
+            <div class="mt-3 bg-amber-100/90 border border-amber-300 rounded-xl p-2.5 text-[11px] text-amber-900 font-semibold text-left leading-relaxed">
+                💡 <b>Telefon Uygulaması (APK) Yapma:</b> İndirdiğin dosyayı <i>webintoapk.com</i> gibi ücretsiz bir Web-to-APK aracına yükleyip saniyeler içinde telefonuna <b>.apk</b> uygulama olarak kurabilirsin.
+            </div>
+            <button type="button" id="closeDownloadModalBtn" class="mt-3 w-full py-2 bg-stone-200 hover:bg-stone-300 text-stone-800 font-display font-bold text-xs rounded-xl">
+                Kapat
+            </button>
+        </div>
+    </div>
+
+    <!-- Ayarlar Modalı -->
+    <div id="settingsModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+        <div class="bg-amber-50 border-4 border-amber-500 rounded-3xl max-w-sm w-full p-5 shadow-2xl">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-display font-bold text-amber-900 flex items-center gap-2">⚙️ Ayarlar</h2>
+                <button type="button" id="closeSettingsBtn" class="w-8 h-8 rounded-full bg-amber-200 hover:bg-amber-300 text-amber-900 font-bold">✕</button>
+            </div>
+            <div class="space-y-3">
+                <div class="bg-white p-3.5 rounded-2xl border-2 border-amber-300 flex items-center justify-between">
+                    <div>
+                        <div class="font-display font-bold text-amber-950">Oyun Sesleri</div>
+                        <div class="text-xs text-amber-700">Bıçak ve sipariş ses efektleri</div>
+                    </div>
+                    <button type="button" id="toggleSoundBtn" class="px-4 py-2 rounded-xl font-display font-bold text-sm bg-emerald-600 text-white shadow">
+                        🔊 Açık
+                    </button>
+                </div>
+                <div class="bg-white p-3.5 rounded-2xl border-2 border-amber-300 flex items-center justify-between">
+                    <div>
+                        <div class="font-display font-bold text-amber-950">Tam Ekran</div>
+                        <div class="text-xs text-amber-700">Ekranı tamamen kapla</div>
+                    </div>
+                    <button type="button" id="modalFullscreenBtn" class="px-4 py-2 rounded-xl font-display font-bold text-sm bg-amber-500 text-amber-950 shadow">
+                        ⛶ Geç
+                    </button>
+                </div>
+            </div>
+            <button type="button" id="resumeSettingsBtn" class="mt-5 w-full py-2.5 bg-amber-500 hover:bg-amber-400 text-amber-950 font-display font-bold rounded-xl shadow">
+                Oyuna Dön
+            </button>
+        </div>
+    </div>
+
+    <!-- Profil Modalı (Google Hesap, Level & Günlük Kayıt) -->
+    <div id="profileModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+        <div class="bg-amber-50 border-4 border-amber-500 rounded-3xl max-w-md w-full p-5 shadow-2xl max-h-[85vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-3">
+                <h2 class="text-2xl font-display font-bold text-amber-900 flex items-center gap-2">👤 Usta Profili</h2>
+                <button type="button" id="closeProfileBtn" class="w-8 h-8 rounded-full bg-amber-200 hover:bg-amber-300 text-amber-900 font-bold">✕</button>
+            </div>
+
+            <!-- Google Hesap & Otomatik Bulut Kayıt Kartı -->
+            <div class="bg-white p-3 rounded-2xl border-2 border-sky-300 mb-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <div class="w-9 h-9 rounded-full bg-sky-100 border border-sky-300 flex items-center justify-center text-lg">🇬</div>
+                        <div>
+                            <div id="googleAccountName" class="font-display font-bold text-sm text-stone-900">Misafir Usta Hesabı</div>
+                            <div id="googleAccountEmail" class="text-[11px] text-emerald-700 font-bold">☁️ Otomatik Kayıt Aktif</div>
+                        </div>
+                    </div>
+                    <button type="button" id="linkGoogleBtn" class="px-3 py-1.5 bg-sky-600 hover:bg-sky-500 text-white font-display font-bold text-xs rounded-xl shadow active:scale-95 transition shrink-0">
+                        Google Bağla
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white p-3.5 rounded-2xl border-2 border-amber-300 mb-3">
+                <div class="flex justify-between items-center mb-2">
+                    <div>
+                        <div id="profileShopName" class="font-display font-bold text-lg text-amber-950">Döner Ustası</div>
+                        <div id="profileRankTitle" class="text-xs font-extrabold text-amber-600">Seviye 1 • Çırak</div>
+                    </div>
+                    <div class="bg-amber-100 border border-amber-400 px-3 py-1 rounded-xl text-center">
+                        <div class="text-[10px] font-bold text-amber-700 uppercase">Level</div>
+                        <div id="profileLevelVal" class="text-xl font-display font-extrabold text-amber-950">1</div>
+                    </div>
+                </div>
+                <div class="text-xs font-bold text-stone-500 mb-1 flex justify-between">
+                    <span>Sonraki Level İlerlemesi:</span>
+                    <span id="profileXpText">0 / 3 Sipariş</span>
+                </div>
+                <div class="w-full bg-amber-100 h-2.5 rounded-full overflow-hidden border border-amber-300">
+                    <div id="profileXpBar" class="bg-gradient-to-r from-amber-500 to-orange-500 h-full transition-all" style="width: 0%;"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 mt-3 pt-2.5 border-t border-amber-100 text-center">
+                    <div class="bg-emerald-50 p-2 rounded-xl">
+                        <div class="text-[10px] font-bold text-emerald-700">Toplam Kasa</div>
+                        <div id="profileTotalCash" class="font-display font-bold text-emerald-800">0 TL</div>
+                    </div>
+                    <div class="bg-orange-50 p-2 rounded-xl">
+                        <div class="text-[10px] font-bold text-orange-700">Toplam Sipariş</div>
+                        <div id="profileTotalOrders" class="font-display font-bold text-orange-800">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-3 rounded-2xl border-2 border-amber-300">
+                <div class="text-xs font-extrabold uppercase text-amber-800 mb-1.5">📔 Dükkan Günlüğü</div>
+                <ul id="dailyLogList" class="space-y-1.5 text-xs text-stone-700 max-h-36 overflow-y-auto">
+                    <li class="bg-amber-50 p-2 rounded-lg font-semibold">Gün 1: Dükkan hizmete açıldı!</li>
+                </ul>
+            </div>
+
+            <button type="button" id="resumeProfileBtn" class="mt-4 w-full py-2.5 bg-amber-500 hover:bg-amber-400 text-amber-950 font-display font-bold rounded-xl shadow">
+                Kapat
+            </button>
+        </div>
+    </div>
+
+    <!-- Dışarı Çıkış / Mola Modalı -->
+    <div id="outsideModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+        <div class="bg-sky-50 border-4 border-sky-500 rounded-3xl max-w-sm w-full p-5 text-center shadow-2xl">
+            <div class="text-5xl mb-2">🌳☀️</div>
+            <h2 class="text-2xl font-display font-bold text-sky-950 mb-1">Dışarıdasın (Mola)</h2>
+            <p class="text-xs text-sky-800 font-semibold mb-4">
+                Dükkanın dışına çıkıp temiz hava alıyorsun. İçerideki müşteriler seni bekliyor!
+            </p>
+            <div class="bg-white rounded-2xl p-3 border-2 border-sky-200 mb-4 text-xs font-bold text-sky-900">
+                Kasadaki Güncel Bakiye: <span id="outsideCashText" class="text-emerald-600 text-base">0 TL</span>
+            </div>
+            <button type="button" id="returnInsideBtn" class="w-full py-3 bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-500 hover:to-orange-400 text-white font-display font-bold text-base rounded-2xl shadow-lg btn-press">
+                🥙 Dükkana Geri Dön
+            </button>
+        </div>
+    </div>
+
+    <!-- Dükkan Marketi Modalı (3000+ TL Ekipman & Merkez Siparişleri) -->
+    <div id="shopModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-amber-50 border-4 border-amber-500 rounded-3xl max-w-md w-full p-5 shadow-2xl max-h-[85vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-2">
+                <h2 class="text-2xl font-display font-bold text-amber-900 flex items-center gap-2">🏪 Dükkan Marketi</h2>
+                <button type="button" id="closeShopBtn" class="w-8 h-8 rounded-full bg-amber-200 hover:bg-amber-300 text-amber-900 font-bold">✕</button>
+            </div>
+            <div class="flex justify-between items-center bg-amber-200/70 px-3 py-2 rounded-xl mb-3 text-sm font-bold text-amber-950">
+                <span>Kasadaki Paran:</span>
+                <span id="shopBalanceDisplay" class="text-emerald-700 font-display text-lg">212 TL</span>
+            </div>
+
+            <div class="space-y-2.5">
+                <div class="bg-white p-3 rounded-2xl border-2 border-sky-400 flex items-center justify-between gap-2">
+                    <div>
+                        <div class="font-display font-bold text-sky-950">🥤 Merkez İçecek Siparişi</div>
+                        <div class="text-xs text-sky-800">Kola (30 TL) ve Şalgam Suyu (30 TL) açılır</div>
+                    </div>
+                    <button type="button" id="buyDrinkFridgeBtn" class="bg-sky-600 hover:bg-sky-500 disabled:bg-gray-300 disabled:text-gray-500 text-white font-display font-bold px-3 py-2 rounded-xl text-xs shadow btn-press shrink-0" disabled="">3000 TL</button>
+                </div>
+
+                <div class="bg-white p-3 rounded-2xl border-2 border-red-400 flex items-center justify-between gap-2">
+                    <div>
+                        <div class="font-display font-bold text-red-950">🛵 Moto Kurye Kirala</div>
+                        <div class="text-xs text-red-800">Merkez paket siparişleri açılır (2X Kazanç)</div>
+                    </div>
+                    <button type="button" id="buyCourierBtn" class="bg-red-600 hover:bg-red-500 disabled:bg-gray-300 disabled:text-gray-500 text-white font-display font-bold px-3 py-2 rounded-xl text-xs shadow btn-press shrink-0" disabled="">3500 TL</button>
+                </div>
+
+                <div class="bg-white p-3 rounded-2xl border-2 border-amber-300 flex items-center justify-between gap-2">
+                    <div>
+                        <div class="font-display font-bold text-amber-950">⚡ Elektrikli Altın Bıçak <span id="knifeLvlBadge" class="text-xs bg-amber-200 px-1.5 py-0.5 rounded">Sv.1</span></div>
+                        <div class="text-xs text-amber-700">Tek kesimde daha fazla döner keser</div>
+                    </div>
+                    <button type="button" id="buyKnifeBtn" class="bg-emerald-600 hover:bg-emerald-500 disabled:bg-gray-300 disabled:text-gray-500 text-white font-display font-bold px-3 py-2 rounded-xl text-xs shadow btn-press shrink-0" disabled="">3000 TL</button>
+                </div>
+
+                <div class="bg-white p-3 rounded-2xl border-2 border-amber-300 flex items-center justify-between gap-2">
+                    <div>
+                        <div class="font-display font-bold text-amber-950">🍽️ Geniş Döner Tepsisi <span id="trayLvlBadge" class="text-xs bg-amber-200 px-1.5 py-0.5 rounded">5 Kapasite</span></div>
+                        <div class="text-xs text-amber-700">Et ve tavuk stok kapasitesini +3 artırır</div>
+                    </div>
+                    <button type="button" id="buyTrayBtn" class="bg-emerald-600 hover:bg-emerald-500 disabled:bg-gray-300 disabled:text-gray-500 text-white font-display font-bold px-3 py-2 rounded-xl text-xs shadow btn-press shrink-0" disabled="">3200 TL</button>
+                </div>
+
+                <div class="bg-white p-3 rounded-2xl border-2 border-amber-300 flex items-center justify-between gap-2">
+                    <div>
+                        <div class="font-display font-bold text-amber-950">🍵 İkram Çayı Semaveri <span id="teaLvlBadge" class="text-xs bg-amber-200 px-1.5 py-0.5 rounded">Sv.1</span></div>
+                        <div class="text-xs text-amber-700">Müşterilerin sabır süresini uzatır</div>
+                    </div>
+                    <button type="button" id="buyTeaBtn" class="bg-emerald-600 hover:bg-emerald-500 disabled:bg-gray-300 disabled:text-gray-500 text-white font-display font-bold px-3 py-2 rounded-xl text-xs shadow btn-press shrink-0" disabled="">3000 TL</button>
+                </div>
+
+                <div class="bg-white p-3 rounded-2xl border-2 border-orange-400 flex items-center justify-between gap-2">
+                    <div>
+                        <div class="font-display font-bold text-orange-950">🍟 Patates Kızartma Ünitesi</div>
+                        <div class="text-xs text-orange-800">Menüye Patates Kızartması (+35 TL) ekler</div>
+                    </div>
+                    <button type="button" id="buyExtrasBtn" class="bg-orange-600 hover:bg-orange-500 disabled:bg-gray-300 disabled:text-gray-500 text-white font-display font-bold px-3 py-2 rounded-xl text-xs shadow btn-press shrink-0" disabled="">3400 TL</button>
+                </div>
+
+                <div class="bg-white p-3 rounded-2xl border-2 border-amber-400 flex items-center justify-between gap-2">
+                    <div>
+                        <div class="font-display font-bold text-amber-950">🏮 3D Lüks Dükkan Dekoru</div>
+                        <div class="text-xs text-amber-800">3D sahneye fenerler ve altın çerçeve ekler</div>
+                    </div>
+                    <button type="button" id="buyDecorBtn" class="bg-amber-600 hover:bg-amber-500 disabled:bg-gray-300 disabled:text-gray-500 text-white font-display font-bold px-3 py-2 rounded-xl text-xs shadow btn-press shrink-0" disabled="">4000 TL</button>
+                </div>
+            </div>
+
+            <button type="button" id="resumeGameBtn" class="mt-4 w-full py-2.5 bg-amber-500 hover:bg-amber-400 text-amber-950 font-display font-bold rounded-xl shadow">
+                Tezgaha Dön
+            </button>
+        </div>
+    </div>
+
+    <!-- Başlangıç / Gün Sonu Modal Ekranı -->
+    <div id="gameModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-amber-50 border-4 border-amber-400 rounded-3xl max-w-md w-full p-5 sm:p-6 text-center shadow-2xl animate-pop">
+            <div class="text-5xl mb-2">🥙</div>
+            <h2 id="modalTitle" class="text-2xl sm:text-3xl font-display font-bold text-amber-900 mb-1.5">Döner Ustası'na Hoş Geldin!</h2>
+            <p id="modalDesc" class="text-amber-800 font-semibold text-xs sm:text-sm mb-3">
+                Müşterilerin siparişlerini dikkatlice oku! Et ve tavuk kesip malzemeleri hazırla, müşteriler kızmadan servis et!
+            </p>
+
+            <!-- Dükkan İsmi Giriş Alanı -->
+            <div id="shopNameInputGroup" class="mb-4 text-left hidden">
+                <label for="shopNameInput" class="block text-xs font-extrabold text-amber-900 uppercase mb-1">🏪 Dükkanının Adı:</label>
+                <input id="shopNameInput" type="text" maxlength="24" placeholder="Örn: Meşhur Usta Döner" value="Meşhur Usta Döner" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-amber-400 bg-white font-display font-bold text-amber-950 focus:outline-none focus:border-orange-500">
+            </div>
+            
+            <div id="finalStats" class="hidden bg-white rounded-2xl p-3.5 mb-4 border-2 border-amber-200 space-y-1">
+                <p id="dayReportTitle" class="text-xs font-extrabold text-amber-700 uppercase">Gün 1 Raporu</p>
+                <p class="text-xs font-bold text-gray-500">Kasadaki Toplam Bakiye</p>
+                <p id="finalScore" class="text-3xl font-display font-bold text-emerald-600">0 TL</p>
+                <p id="finalOrders" class="text-xs font-bold text-amber-800">Tamamlanan Sipariş: 0</p>
+            </div>
+
+            <div class="space-y-2">
+                <button type="button" id="openShopEndBtn" class="hidden w-full py-2.5 bg-amber-400 hover:bg-amber-300 text-amber-950 font-display font-bold text-sm rounded-xl shadow btn-press border-b-4 border-amber-600">
+                    🏪 Markete Git &amp; Ekipman Al
+                </button>
+                <button type="button" id="startBtn" class="w-full py-3.5 bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-400 hover:to-red-500 text-white font-display font-bold text-lg sm:text-xl rounded-2xl shadow-lg btn-press border-b-4 border-red-800">
+                    DÜKKANI AÇ! 🚀
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bildirim Mesajı (Toast) -->
+    <div id="toastContainer" class="fixed bottom-16 left-1/2 -translate-x-1/2 z-40 pointer-events-none flex flex-col items-center gap-2"></div>
+
+    <!-- Bulut Senkronizasyonu -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, linkWithPopup } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        let db = null, auth = null, currentUser = null, isCloudReady = false;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'doner-ustasi-3d';
+
+        async function initCloud() {
+            try {
+                if (typeof __firebase_config === 'undefined') return;
+                const app = initializeApp(JSON.parse(__firebase_config));
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, async (user) => {
+                    currentUser = user;
+                    if (!user) return;
+                    isCloudReady = true;
+                    updateGoogleUI(user);
+                    try {
+                        const snap = await getDoc(doc(db, 'artifacts', appId, 'users', user.uid, 'saveData', 'mainProgress'));
+                        if (snap.exists() && typeof window.applySavedData === 'function') {
+                            window.applySavedData(snap.data());
+                        }
+                    } catch (e) {}
+                });
+            } catch (e) {}
+        }
+
+        function updateGoogleUI(user) {
+            const nameEl = document.getElementById('googleAccountName');
+            const emailEl = document.getElementById('googleAccountEmail');
+            const linkBtn = document.getElementById('linkGoogleBtn');
+            const isGoogle = user.providerData && user.providerData.some(p => p.providerId === 'google.com');
+            if (isGoogle || user.email) {
+                if (nameEl) nameEl.textContent = user.displayName || 'Google Usta Hesabı';
+                if (emailEl) emailEl.textContent = `✅ ${user.email || 'Google Bağlı'}`;
+                if (linkBtn) {
+                    linkBtn.textContent = 'Bağlı ✓';
+                    linkBtn.className = 'px-3 py-1.5 bg-emerald-600 text-white font-display font-bold text-xs rounded-xl shrink-0';
+                }
+            }
+        }
+
+        window.saveToCloud = async function (payload) {
+            if (!db || !currentUser || !isCloudReady) return;
+            try {
+                await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'saveData', 'mainProgress'), payload, { merge: true });
+            } catch (e) {}
+        };
+
+        document.getElementById('linkGoogleBtn').addEventListener('click', async () => {
+            if (!auth || !currentUser) return;
+            try {
+                const provider = new GoogleAuthProvider();
+                let res;
+                if (currentUser.isAnonymous) {
+                    try { res = await linkWithPopup(currentUser, provider); }
+                    catch (err) { res = await signInWithPopup(auth, provider); }
+                } else {
+                    res = await signInWithPopup(auth, provider);
+                }
+                if (res && res.user) {
+                    currentUser = res.user;
+                    updateGoogleUI(currentUser);
+                    if (typeof window.triggerSave === 'function') window.triggerSave();
+                    if (typeof window.showToast === 'function') window.showToast('Google hesabın bağlandı!', '🇬');
+                }
+            } catch (e) {
+                if (typeof window.showToast === 'function') window.showToast('Otomatik yerel & bulut kaydın aktif!', '☁️');
+            }
+        });
+
+        initCloud();
+    </script>
+
+    <!-- Ana Oyun Scripti -->
+    <script>
+        const LOCAL_SAVE_KEY = 'doner_ustasi_3d_save_v1';
+
+        const INGREDIENTS = {
+            lavas: { name: 'Lavaş', icon: '🌯', type: 'base', price: 0 },
+            ekmek: { name: 'Ekmek', icon: '🥖', type: 'base', price: 0 },
+            iskender: { name: 'İskender', icon: '🍛', type: 'base', price: 0 },
+            et: { name: 'Et Döner', icon: '🥩', type: 'protein', price: 180 },
+            tavuk: { name: 'Tavuk Döner', icon: '🍗', type: 'protein', price: 125 },
+            domates: { name: 'Domates', icon: '🍅', type: 'topping', price: 0 },
+            maydanoz: { name: 'Maydanoz', icon: '🌿', type: 'topping', price: 0 },
+            sogan: { name: 'Soğan', icon: '🧅', type: 'topping', price: 0 },
+            tursu: { name: 'Turşu', icon: '🥒', type: 'topping', price: 0 },
+            acisos: { name: 'Acı Sos', icon: '🌶️', type: 'topping', price: 0 },
+            patates: { name: 'Patates', icon: '🍟', type: 'topping', price: 35, locked: true },
+            ayran: { name: 'Ayran', icon: '🥛', type: 'drink', price: 25 },
+            salgam: { name: 'Şalgam', icon: '🍷', type: 'drink', price: 30, locked: true },
+            kola: { name: 'Kola', icon: '🥤', type: 'drink', price: 30, locked: true }
+        };
+
+        const RANKS = ['Çırak', 'Kalfa', 'Döner Ustası', 'Baş Usta', 'Lezzet İmparatoru'];
+
+        const CUSTOMERS = [
+            { name: 'Acıkmış Ahmet', avatar: '👨🏻' },
+            { name: 'Öğrenci Elif', avatar: '👩🏽' },
+            { name: 'Taksici Mehmet', avatar: '🧔🏻' },
+            { name: 'Teyze Ayşe', avatar: '👵🏼' },
+            { name: 'Sporcu Burak', avatar: '🧔🏽‍♂️' },
+            { name: 'Gurme Selin', avatar: '👩🏻‍🦱' }
+        ];
+
+        const VIP_CUSTOMERS = [
+            { name: 'Gurme Vedat Bey', avatar: '🧐', isVip: true },
+            { name: 'Ünlü Şef Somer', avatar: '👨🏻‍🍳', isVip: true }
+        ];
+
+        let state = {
+            shopName: 'Meşhur Usta Döner',
+            day: 1,
+            level: 1,
+            score: 0,
+            timeLeft: 90,
+            isPlaying: false,
+            isPaused: false,
+            soundEnabled: true,
+            meatStock: 0,
+            chickenStock: 0,
+            maxPortions: 5,
+            cutAmount: 1,
+            patienceRate: 1.0,
+            knifeLevel: 1,
+            trayLevel: 1,
+            teaLevel: 1,
+            hasDrinkFridge: false,
+            hasCourier: false,
+            hasDecor: false,
+            hasExtrasStand: false,
+            knifeCost: 3000,
+            trayCost: 3200,
+            teaCost: 3000,
+            drinkFridgeCost: 3000,
+            courierCost: 3500,
+            decorCost: 4000,
+            extrasCost: 3400,
+            currentOrder: [],
+            currentCustomer: null,
+            preparedItems: [],
+            isToasted: false,
+            patience: 100,
+            ordersCompleted: 0,
+            combo: 0,
+            courierOrder: null,
+            courierTimeLeft: 0,
+            courierSpawnCooldown: 12,
+            dailyLogs: ['Gün 1: Dükkan hizmete açıldı!']
+        };
+
+        window.triggerSave = function () {
+            try {
+                const payload = {
+                    shopName: state.shopName,
+                    day: state.day,
+                    level: state.level,
+                    score: state.score,
+                    ordersCompleted: state.ordersCompleted,
+                    maxPortions: state.maxPortions,
+                    cutAmount: state.cutAmount,
+                    patienceRate: state.patienceRate,
+                    knifeLevel: state.knifeLevel,
+                    trayLevel: state.trayLevel,
+                    teaLevel: state.teaLevel,
+                    hasDrinkFridge: state.hasDrinkFridge,
+                    hasCourier: state.hasCourier,
+                    hasDecor: state.hasDecor,
+                    hasExtrasStand: state.hasExtrasStand,
+                    knifeCost: state.knifeCost,
+                    trayCost: state.trayCost,
+                    teaCost: state.teaCost,
+                    drinkFridgeCost: state.drinkFridgeCost,
+                    courierCost: state.courierCost,
+                    decorCost: state.decorCost,
+                    extrasCost: state.extrasCost,
+                    dailyLogs: state.dailyLogs.slice(-25)
+                };
+                localStorage.setItem(LOCAL_SAVE_KEY, JSON.stringify(payload));
+                if (typeof window.saveToCloud === 'function') window.saveToCloud(payload);
+            } catch (e) {}
+        };
+
+        window.applySavedData = function (saved) {
+            if (!saved || typeof saved !== 'object') return;
+            Object.assign(state, saved);
+            if (state.shopName) {
+                const inp = document.getElementById('shopNameInput');
+                if (inp) inp.value = state.shopName;
+            }
+            if (state.knifeLevel > 1 && bladeMesh) bladeMesh.material.color.setHex(0xfacc15);
+            if (state.hasDecor && decorGroup) decorGroup.visible = true;
+            refreshUnlockedIngredientsUI();
+            updateHeaderUI();
+            updateProteinUI();
+            updateShopUI();
+
+            if (state.ordersCompleted > 0 || state.day > 1) {
+                document.getElementById('modalTitle').textContent = `Hoş Geldin, ${state.shopName}!`;
+                document.getElementById('modalDesc').textContent = `Kaydın yüklendi! Gün ${state.day} ve ${state.score} TL kasanla devam edebilirsin.`;
+                document.getElementById('startBtn').textContent = `GÜN ${state.day}'DEN DEVAM ET! 🚀`;
+            }
+        };
+
+        function loadLocalProgress() {
+            try {
+                const raw = localStorage.getItem(LOCAL_SAVE_KEY);
+                if (raw) window.applySavedData(JSON.parse(raw));
+            } catch (e) {}
+        }
+
+        // --- SES SİSTEMİ ---
+        let synth, sliceNoise;
+        function initAudio() {
+            try {
+                if (typeof Tone === 'undefined') return;
+                if (!synth) {
+                    Tone.start();
+                    synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                    sliceNoise = new Tone.NoiseSynth({
+                        noise: { type: 'white' },
+                        envelope: { attack: 0.01, decay: 0.08, sustain: 0 }
+                    }).toDestination();
+                    sliceNoise.volume.value = -12;
+                }
+            } catch (e) {}
+        }
+
+        function playSound(type) {
+            if (!state.soundEnabled) return;
+            try {
+                if (!synth) return;
+                if (type === 'slice') sliceNoise.triggerAttackRelease('16n');
+                else if (type === 'add') synth.triggerAttackRelease('C5', '32n');
+                else if (type === 'toast') synth.triggerAttackRelease(['E4', 'B4'], '16n');
+                else if (type === 'success') synth.triggerAttackRelease(['C5', 'E5', 'G5', 'C6'], '16n');
+                else if (type === 'error') synth.triggerAttackRelease(['E3', 'Bb2'], '8n');
+                else if (type === 'trash') synth.triggerAttackRelease('A2', '16n');
+            } catch (e) {}
+        }
+
+        // --- 3D SAHNE KURULUMU ---
+        let scene, camera, renderer, grillGroup, meatMesh, chickenMesh, knifeMesh, bladeMesh, decorGroup;
+        let fallingSlices = [];
+        let smokeParticles = [];
+        let greaseParticles = [];
+        let cameraMode = 'room';
+
+        function initThreeJS() {
+            const container = document.getElementById('threeContainer');
+            if (!container || typeof THREE === 'undefined') return;
+
+            const width = container.clientWidth || 320;
+            const height = container.clientHeight || 240;
+
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x87ceeb);
+            scene.fog = new THREE.FogExp2(0x93c5fd, 0.02);
+
+            camera = new THREE.PerspectiveCamera(46, width / height, 0.1, 100);
+            camera.position.set(0, 0.75, 4.6);
+            camera.lookAt(0, 0.1, 0);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(width, height);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.95);
+            scene.add(ambientLight);
+
+            const dirLight = new THREE.DirectionalLight(0xfffbeb, 0.8);
+            dirLight.position.set(5, 10, 8);
+            scene.add(dirLight);
+
+            const warmLight = new THREE.PointLight(0xff7b00, 1.8, 12);
+            warmLight.position.set(0, 0.6, 2.2);
+            scene.add(warmLight);
+
+            grillGroup = new THREE.Group();
+            scene.add(grillGroup);
+
+            // 1. DÜKKAN ODASI
+            const roomGroup = new THREE.Group();
+            const roomFloor = new THREE.Mesh(
+                new THREE.BoxGeometry(6.8, 0.2, 5.8),
+                new THREE.MeshStandardMaterial({ color: 0xd6d3d1, roughness: 0.6 })
+            );
+            roomFloor.position.set(0, -1.65, 0.4);
+
+            const backWall = new THREE.Mesh(
+                new THREE.BoxGeometry(6.8, 4.0, 0.2),
+                new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.7 })
+            );
+            backWall.position.set(0, 0.3, -2.4);
+
+            const leftWall = new THREE.Mesh(
+                new THREE.BoxGeometry(0.2, 1.3, 5.8),
+                new THREE.MeshStandardMaterial({ color: 0x991b1b })
+            );
+            leftWall.position.set(-3.3, -0.95, 0.4);
+
+            const leftGlass = new THREE.Mesh(
+                new THREE.BoxGeometry(0.06, 2.5, 5.4),
+                new THREE.MeshStandardMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.25 })
+            );
+            leftGlass.position.set(-3.3, 0.95, 0.4);
+
+            const rightWall = new THREE.Mesh(
+                new THREE.BoxGeometry(0.2, 4.0, 5.8),
+                new THREE.MeshStandardMaterial({ color: 0xfde68a })
+            );
+            rightWall.position.set(3.3, 0.3, 0.4);
+
+            const menuBoard = new THREE.Mesh(
+                new THREE.BoxGeometry(0.1, 1.2, 2.0),
+                new THREE.MeshStandardMaterial({ color: 0x1c1917 })
+            );
+            menuBoard.position.set(3.18, 0.85, -0.2);
+
+            const counterCabinet = new THREE.Mesh(
+                new THREE.BoxGeometry(4.2, 0.65, 2.0),
+                new THREE.MeshStandardMaterial({ color: 0xb91c1c })
+            );
+            counterCabinet.position.set(0, -1.32, -0.1);
+
+            const marbleTop = new THREE.Mesh(
+                new THREE.BoxGeometry(4.4, 0.1, 2.2),
+                new THREE.MeshStandardMaterial({ color: 0xf8fafc })
+            );
+            marbleTop.position.set(0, -0.98, -0.1);
+
+            const tableTop = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.55, 0.55, 0.08, 16),
+                new THREE.MeshStandardMaterial({ color: 0x92400e })
+            );
+            tableTop.position.set(2.2, -0.85, 1.6);
+            const tableLeg = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.08, 0.1, 0.75, 12),
+                new THREE.MeshStandardMaterial({ color: 0x292524 })
+            );
+            tableLeg.position.set(2.2, -1.25, 1.6);
+
+            roomGroup.add(roomFloor, backWall, leftWall, leftGlass, rightWall, menuBoard, counterCabinet, marbleTop, tableTop, tableLeg);
+            grillGroup.add(roomGroup);
+
+            // 2. DIŞ ÇEVRE
+            const streetGroup = new THREE.Group();
+            const sidewalk = new THREE.Mesh(
+                new THREE.BoxGeometry(24, 0.2, 22),
+                new THREE.MeshStandardMaterial({ color: 0xa8a29e })
+            );
+            sidewalk.position.set(0, -1.8, 0);
+            const road = new THREE.Mesh(
+                new THREE.BoxGeometry(9, 0.22, 24),
+                new THREE.MeshStandardMaterial({ color: 0x334155 })
+            );
+            road.position.set(-8.5, -1.78, 0);
+            streetGroup.add(sidewalk, road);
+
+            const trunkMat = new THREE.MeshStandardMaterial({ color: 0x5c4033 });
+            const leafMat = new THREE.MeshStandardMaterial({ color: 0x15803d });
+            [[-5.0, -3.0], [-5.0, 2.8], [5.2, -3.2], [5.2, 3.0]].forEach(([tx, tz]) => {
+                const tree = new THREE.Group();
+                const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.22, 1.6, 8), trunkMat);
+                trunk.position.y = -0.8;
+                const crown = new THREE.Mesh(new THREE.DodecahedronGeometry(0.95, 1), leafMat);
+                crown.position.y = 0.45;
+                tree.add(trunk, crown);
+                tree.position.set(tx, 0, tz);
+                streetGroup.add(tree);
+            });
+
+            [0xfdba74, 0xfca5a5, 0x93c5fd].forEach((col, i) => {
+                const bldg = new THREE.Mesh(
+                    new THREE.BoxGeometry(3.2, 6 + i, 4.2),
+                    new THREE.MeshStandardMaterial({ color: col })
+                );
+                bldg.position.set(-13, 1.2, -5 + i * 5.5);
+                streetGroup.add(bldg);
+            });
+            grillGroup.add(streetGroup);
+
+            // 3. DÖNER OCAĞI & ET / TAVUK ŞİŞLERİ
+            const backPanel = new THREE.Mesh(
+                new THREE.BoxGeometry(3.8, 2.4, 0.25),
+                new THREE.MeshStandardMaterial({ color: 0x374151, metalness: 0.7, roughness: 0.3 })
+            );
+            backPanel.position.set(0, 0.2, -0.7);
+            grillGroup.add(backPanel);
+
+            const baseTray = new THREE.Mesh(
+                new THREE.BoxGeometry(3.8, 0.18, 1.6),
+                new THREE.MeshStandardMaterial({ color: 0x9ca3af, metalness: 0.8, roughness: 0.2 })
+            );
+            baseTray.position.set(0, -0.88, -0.1);
+            grillGroup.add(baseTray);
+
+            const heaterMat = new THREE.MeshBasicMaterial({ color: 0xff3b00 });
+            [-0.85, 0.85].forEach(xPos => {
+                const heater = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.7, 0.08), heaterMat);
+                heater.position.set(xPos, 0.2, -0.53);
+                grillGroup.add(heater);
+            });
+
+            const rodMat = new THREE.MeshStandardMaterial({ color: 0xe5e7eb, metalness: 0.9, roughness: 0.1 });
+            [-0.85, 0.85].forEach(xPos => {
+                const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 2.3, 12), rodMat);
+                rod.position.set(xPos, 0.2, 0.15);
+                grillGroup.add(rod);
+            });
+
+            meatMesh = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.55, 0.32, 1.55, 20),
+                new THREE.MeshStandardMaterial({ color: 0x6b210f, roughness: 0.6 })
+            );
+            meatMesh.position.set(-0.85, 0.22, 0.15);
+            grillGroup.add(meatMesh);
+
+            chickenMesh = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.52, 0.3, 1.55, 20),
+                new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.55 })
+            );
+            chickenMesh.position.set(0.85, 0.22, 0.15);
+            grillGroup.add(chickenMesh);
+
+            knifeMesh = new THREE.Group();
+            bladeMesh = new THREE.Mesh(
+                new THREE.BoxGeometry(0.65, 0.12, 0.02),
+                new THREE.MeshStandardMaterial({ color: 0xf3f4f6, metalness: 0.9, roughness: 0.1 })
+            );
+            const handle = new THREE.Mesh(
+                new THREE.BoxGeometry(0.25, 0.15, 0.06),
+                new THREE.MeshStandardMaterial({ color: 0x111827 })
+            );
+            handle.position.x = 0.42;
+            knifeMesh.add(bladeMesh, handle);
+            knifeMesh.position.set(0, 0.3, 0.85);
+            knifeMesh.visible = false;
+            grillGroup.add(knifeMesh);
+
+            decorGroup = new THREE.Group();
+            decorGroup.visible = false;
+            const lanternGeo = new THREE.SphereGeometry(0.18, 12, 12);
+            const lanternMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
+            [-1.5, 1.5].forEach(lx => {
+                const lantern = new THREE.Mesh(lanternGeo, lanternMat);
+                lantern.position.set(lx, 1.45, 0.2);
+                const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.4), rodMat);
+                cord.position.set(lx, 1.65, 0.2);
+                decorGroup.add(lantern, cord);
+            });
+            const goldTrim = new THREE.Mesh(
+                new THREE.BoxGeometry(3.85, 0.08, 1.65),
+                new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.8, roughness: 0.2 })
+            );
+            goldTrim.position.set(0, -0.85, -0.1);
+            decorGroup.add(goldTrim);
+            grillGroup.add(decorGroup);
+
+            const smokeGeo = new THREE.SphereGeometry(0.12, 8, 8);
+            const smokeMat = new THREE.MeshBasicMaterial({ color: 0xe5e7eb, transparent: true, opacity: 0.25 });
+            for (let i = 0; i < 10; i++) {
+                const p = new THREE.Mesh(smokeGeo, smokeMat.clone());
+                p.position.set((Math.random() - 0.5) * 2.4, -0.4 + Math.random() * 1.5, -0.3 + Math.random() * 0.6);
+                p.userData = { speedY: 0.008 + Math.random() * 0.01, driftX: (Math.random() - 0.5) * 0.005 };
+                grillGroup.add(p);
+                smokeParticles.push(p);
+            }
+
+            const greaseGeo = new THREE.SphereGeometry(0.025, 6, 6);
+            const greaseMat = new THREE.MeshBasicMaterial({ color: 0xfbbf24 });
+            for (let i = 0; i < 8; i++) {
+                const g = new THREE.Mesh(greaseGeo, greaseMat);
+                g.position.set((Math.random() - 0.5) * 2.2, -0.82, (Math.random() - 0.5) * 0.8);
+                g.userData = { vy: 0.02 + Math.random() * 0.025 };
+                grillGroup.add(g);
+                greaseParticles.push(g);
+            }
+
+            document.getElementById('cameraViewToggle').addEventListener('click', () => {
+                if (cameraMode === 'room') {
+                    cameraMode = 'street';
+                    camera.position.set(-1.5, 2.0, 7.8);
+                    camera.lookAt(-2.2, 0, 0);
+                    showToast('3D Sokak & Çevre Görünümü', '🌳');
+                } else {
+                    cameraMode = 'room';
+                    camera.position.set(0, 0.75, 4.6);
+                    camera.lookAt(0, 0.1, 0);
+                    showToast('3D Dükkan Odası Görünümü', '🏪');
+                }
+            });
+
+            let isDragging = false, prevX = 0;
+            container.addEventListener('mousedown', (e) => { isDragging = true; prevX = e.clientX; });
+            window.addEventListener('mouseup', () => { isDragging = false; });
+            window.addEventListener('mousemove', (e) => {
+                if (!isDragging || !grillGroup) return;
+                grillGroup.rotation.y += (e.clientX - prevX) * 0.01;
+                grillGroup.rotation.y = Math.max(-1.45, Math.min(1.45, grillGroup.rotation.y));
+                prevX = e.clientX;
+            });
+
+            container.addEventListener('touchstart', (e) => { isDragging = true; prevX = e.touches[0].clientX; }, { passive: true });
+            container.addEventListener('touchend', () => { isDragging = false; });
+            container.addEventListener('touchmove', (e) => {
+                if (!isDragging || !grillGroup) return;
+                grillGroup.rotation.y += (e.touches[0].clientX - prevX) * 0.012;
+                grillGroup.rotation.y = Math.max(-1.45, Math.min(1.45, grillGroup.rotation.y));
+                prevX = e.touches[0].clientX;
+            }, { passive: true });
+
+            window.addEventListener('resize', () => {
+                if (!container || !renderer || !camera) return;
+                const w = container.clientWidth || 320;
+                const h = container.clientHeight || 240;
+                camera.aspect = w / h;
+                camera.updateProjectionMatrix();
+                renderer.setSize(w, h);
+            });
+
+            animate3D();
+        }
+
+        function spawn3DSlices(type) {
+            if (!grillGroup) return;
+            const color = type === 'meat' ? 0x7c2d12 : 0xf59e0b;
+            const startX = type === 'meat' ? -0.85 : 0.85;
+            const geo = new THREE.BoxGeometry(0.16, 0.03, 0.12);
+            const mat = new THREE.MeshStandardMaterial({ color });
+
+            for (let i = 0; i < 4; i++) {
+                const slice = new THREE.Mesh(geo, mat);
+                slice.position.set(startX + (Math.random() - 0.5) * 0.4, 0.2 + (Math.random() - 0.5) * 0.4, 0.65);
+                slice.userData = {
+                    vx: (Math.random() - 0.5) * 0.03,
+                    vy: 0.02 + Math.random() * 0.02,
+                    vz: 0.02 + Math.random() * 0.02,
+                    rotSpeed: (Math.random() - 0.5) * 0.2
+                };
+                grillGroup.add(slice);
+                fallingSlices.push(slice);
+            }
+        }
+
+        let knifeAnimTimer = 0;
+        function triggerKnifeAnimation(type) {
+            if (!knifeMesh) return;
+            knifeMesh.visible = true;
+            knifeMesh.position.x = type === 'meat' ? -0.45 : 1.25;
+            knifeAnimTimer = 15;
+            spawn3DSlices(type);
+        }
+
+        function animate3D() {
+            requestAnimationFrame(animate3D);
+            if (meatMesh) {
+                meatMesh.rotation.y += 0.02;
+                const meatScale = Math.max(0.75, 1 - (state.meatStock / Math.max(5, state.maxPortions)) * 0.18);
+                meatMesh.scale.set(meatScale, 1, meatScale);
+            }
+            if (chickenMesh) {
+                chickenMesh.rotation.y -= 0.02;
+                const chickenScale = Math.max(0.75, 1 - (state.chickenStock / Math.max(5, state.maxPortions)) * 0.18);
+                chickenMesh.scale.set(chickenScale, 1, chickenScale);
+            }
+
+            if (knifeAnimTimer > 0) {
+                knifeAnimTimer--;
+                knifeMesh.position.y = Math.sin(knifeAnimTimer * 0.5) * 0.45 + 0.2;
+                if (knifeAnimTimer === 0) knifeMesh.visible = false;
+            }
+
+            smokeParticles.forEach(p => {
+                p.position.y += p.userData.speedY;
+                p.position.x += p.userData.driftX;
+                p.material.opacity = Math.max(0, 0.28 - (p.position.y + 0.4) * 0.12);
+                if (p.position.y > 1.7) {
+                    p.position.y = -0.5;
+                    p.position.x = (Math.random() - 0.5) * 2.4;
+                }
+            });
+
+            greaseParticles.forEach(g => {
+                g.position.y += g.userData.vy;
+                g.userData.vy -= 0.002;
+                if (g.position.y <= -0.82) {
+                    g.position.y = -0.82;
+                    g.userData.vy = 0.02 + Math.random() * 0.025;
+                    g.position.x = (Math.random() - 0.5) * 2.2;
+                }
+            });
+
+            for (let i = fallingSlices.length - 1; i >= 0; i--) {
+                const s = fallingSlices[i];
+                s.position.x += s.userData.vx;
+                s.position.y += s.userData.vy;
+                s.position.z += s.userData.vz;
+                s.userData.vy -= 0.004;
+                s.rotation.x += s.userData.rotSpeed;
+                s.rotation.z += s.userData.rotSpeed;
+                if (s.position.y <= -0.78) {
+                    grillGroup.remove(s);
+                    fallingSlices.splice(i, 1);
+                }
+            }
+
+            if (renderer && scene && camera) renderer.render(scene, camera);
+        }
+
+        // --- UI ELEMANLARI & KONTROLLER ---
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const timerDisplay = document.getElementById('timerDisplay');
+        const patienceBar = document.getElementById('patienceBar');
+        const orderItemsContainer = document.getElementById('orderItemsContainer');
+        const prepTray = document.getElementById('prepTray');
+        const gameModal = document.getElementById('gameModal');
+        const shopModal = document.getElementById('shopModal');
+
+        function refreshUnlockedIngredientsUI() {
+            INGREDIENTS.salgam.locked = !state.hasDrinkFridge;
+            INGREDIENTS.kola.locked = !state.hasDrinkFridge;
+            INGREDIENTS.patates.locked = !state.hasExtrasStand;
+
+            const btnSalgam = document.getElementById('btn-salgam');
+            const btnKola = document.getElementById('btn-kola');
+            if (state.hasDrinkFridge) {
+                btnSalgam.className = 'ingredient-btn bg-rose-50 hover:bg-rose-100 border-2 border-rose-400 text-rose-950 rounded-xl p-1.5 flex items-center justify-center gap-1 font-bold text-xs btn-press transition';
+                document.getElementById('label-salgam').textContent = 'Şalgam (30 TL)';
+                btnKola.className = 'ingredient-btn bg-amber-900/10 hover:bg-amber-900/20 border-2 border-amber-700 text-amber-950 rounded-xl p-1.5 flex items-center justify-center gap-1 font-bold text-xs btn-press transition';
+                document.getElementById('label-kola').textContent = 'Kola (30 TL)';
+            }
+
+            const btnPatates = document.getElementById('btn-patates');
+            if (state.hasExtrasStand) {
+                btnPatates.className = 'ingredient-btn bg-yellow-50 hover:bg-yellow-100 border-2 border-yellow-400 text-amber-950 rounded-xl p-1.5 flex flex-col items-center font-bold text-xs btn-press transition';
+                document.getElementById('price-patates').textContent = '+35 TL';
+            }
+        }
+
+        function updateHeaderUI() {
+            state.level = Math.floor(state.ordersCompleted / 3) + 1;
+            const rankIdx = Math.min(RANKS.length - 1, Math.floor((state.level - 1) / 2));
+            document.getElementById('shopNameHeader').textContent = state.shopName;
+            document.getElementById('rankBadge').textContent = `Lv.${state.level} • Gün ${state.day} (${RANKS[rankIdx]})`;
+            document.getElementById('navLevelText').textContent = state.level;
+            scoreDisplay.textContent = `${state.score} TL`;
+        }
+
+        function showToast(msg, emoji = '✨') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'bg-amber-950 text-amber-100 px-4 py-2 rounded-full font-bold text-xs sm:text-sm shadow-xl border-2 border-amber-400 animate-pop flex items-center gap-2 whitespace-nowrap';
+            toast.innerHTML = `<span>${emoji}</span> <span>${msg}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s';
+                setTimeout(() => toast.remove(), 300);
+            }, 1900);
+        }
+        window.showToast = showToast;
+
+        function updateProteinUI() {
+            document.getElementById('meatCountText').textContent = `${state.meatStock}/${state.maxPortions}`;
+            document.getElementById('meatStockBar').style.width = `${(state.meatStock / state.maxPortions) * 100}%`;
+            document.getElementById('chickenCountText').textContent = `${state.chickenStock}/${state.maxPortions}`;
+            document.getElementById('chickenStockBar').style.width = `${(state.chickenStock / state.maxPortions) * 100}%`;
+
+            const addMeatBtn = document.getElementById('addMeatBtn');
+            const addChickenBtn = document.getElementById('addChickenBtn');
+            addMeatBtn.classList.toggle('opacity-50', state.meatStock === 0);
+            addChickenBtn.classList.toggle('opacity-50', state.chickenStock === 0);
+        }
+
+        function updatePatienceUI() {
+            patienceBar.style.width = `${Math.max(0, state.patience)}%`;
+            const mood = document.getElementById('customerMood');
+            if (state.patience > 60) {
+                patienceBar.className = 'bg-emerald-500 h-full transition-all duration-100 rounded-full';
+                mood.textContent = '😊';
+            } else if (state.patience > 30) {
+                patienceBar.className = 'bg-amber-400 h-full transition-all duration-100 rounded-full';
+                mood.textContent = '😐';
+            } else {
+                patienceBar.className = 'bg-red-600 h-full transition-all duration-100 rounded-full';
+                mood.textContent = '😡';
+            }
+        }
+
+        function calculateOrderSubtotal(items) {
+            const hasIskender = items.includes('iskender');
+            let total = 0;
+            items.forEach(key => {
+                if (key === 'et') total += hasIskender ? 240 : 180;
+                else if (key === 'tavuk') total += hasIskender ? 175 : 125;
+                else if (INGREDIENTS[key]) total += INGREDIENTS[key].price;
+            });
+            return total;
+        }
+
+        // --- ET & TAVUK KESME ---
+        document.getElementById('sliceMeatBtn').addEventListener('click', () => {
+            if (!state.isPlaying || state.isPaused) return;
+            if (state.meatStock >= state.maxPortions) {
+                playSound('error');
+                showToast('Et tepsisi tamamen dolu!', '⚠️');
+                return;
+            }
+            state.meatStock = Math.min(state.maxPortions, state.meatStock + state.cutAmount);
+            playSound('slice');
+            triggerKnifeAnimation('meat');
+            updateProteinUI();
+        });
+
+        document.getElementById('sliceChickenBtn').addEventListener('click', () => {
+            if (!state.isPlaying || state.isPaused) return;
+            if (state.chickenStock >= state.maxPortions) {
+                playSound('error');
+                showToast('Tavuk tepsisi tamamen dolu!', '⚠️');
+                return;
+            }
+            state.chickenStock = Math.min(state.maxPortions, state.chickenStock + state.cutAmount);
+            playSound('slice');
+            triggerKnifeAnimation('chicken');
+            updateProteinUI();
+        });
+
+        // --- MALZEME EKLEME & TOST ---
+        document.querySelectorAll('.ingredient-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (!state.isPlaying || state.isPaused) return;
+                const itemKey = btn.dataset.item;
+                const itemInfo = INGREDIENTS[itemKey];
+
+                if (itemInfo.locked) {
+                    playSound('error');
+                    showToast(`${itemInfo.name} kilitli! Marketten açabilirsin.`, '🔒');
+                    return;
+                }
+
+                if (itemInfo.type !== 'base' && itemInfo.type !== 'drink' && !state.preparedItems.some(k => INGREDIENTS[k].type === 'base')) {
+                    playSound('error');
+                    showToast('Önce Lavaş, Ekmek veya İskender seçmelisin!', '🌯');
+                    return;
+                }
+
+                if (itemInfo.type === 'base') {
+                    const existingBaseIdx = state.preparedItems.findIndex(k => INGREDIENTS[k].type === 'base');
+                    if (existingBaseIdx !== -1) state.preparedItems.splice(existingBaseIdx, 1);
+                    state.preparedItems.unshift(itemKey);
+                    state.isToasted = false;
+                } else if (itemKey === 'et') {
+                    if (state.meatStock <= 0) {
+                        playSound('error');
+                        showToast('Et kalmadı! Önce ET KES butonuna bas.', '🔪');
+                        return;
+                    }
+                    if (state.preparedItems.includes('et') || state.preparedItems.includes('tavuk')) {
+                        playSound('error');
+                        showToast('Döner eti zaten eklendi!', '🥩');
+                        return;
+                    }
+                    state.meatStock--;
+                    updateProteinUI();
+                    state.preparedItems.push('et');
+                } else if (itemKey === 'tavuk') {
+                    if (state.chickenStock <= 0) {
+                        playSound('error');
+                        showToast('Tavuk kalmadı! Önce TAVUK KES butonuna bas.', '🔪');
+                        return;
+                    }
+                    if (state.preparedItems.includes('et') || state.preparedItems.includes('tavuk')) {
+                        playSound('error');
+                        showToast('Döner eti zaten eklendi!', '🍗');
+                        return;
+                    }
+                    state.chickenStock--;
+                    updateProteinUI();
+                    state.preparedItems.push('tavuk');
+                } else {
+                    if (state.preparedItems.includes(itemKey)) {
+                        playSound('error');
+                        showToast(`${itemInfo.name} zaten eklendi!`, 'ℹ️');
+                        return;
+                    }
+                    state.preparedItems.push(itemKey);
+                }
+
+                playSound('add');
+                renderPrepTray();
+            });
+        });
+
+        document.getElementById('toastBtn').addEventListener('click', () => {
+            if (!state.isPlaying || state.isPaused) return;
+            if (!state.preparedItems.some(k => INGREDIENTS[k].type === 'base')) {
+                playSound('error');
+                showToast('Önce tezgaha Lavaş, Ekmek veya İskender koy!', '🔥');
+                return;
+            }
+            if (state.isToasted) {
+                showToast('Sipariş zaten kızartıldı!', '🔥');
+                return;
+            }
+            state.isToasted = true;
+            playSound('toast');
+            showToast('Tost makinesinde kızartıldı! (+15 TL)', '🔥');
+            renderPrepTray();
+        });
+
+        document.getElementById('clearTrayBtn').addEventListener('click', () => {
+            if (!state.isPlaying || state.isPaused || state.preparedItems.length === 0) return;
+            state.preparedItems = [];
+            state.isToasted = false;
+            playSound('trash');
+            renderPrepTray();
+            showToast('Tezgah temizlendi.', '🗑️');
+        });
+
+        function renderPrepTray() {
+            prepTray.innerHTML = '';
+            document.getElementById('toastedBadge').classList.toggle('hidden', !state.isToasted);
+
+            if (state.preparedItems.length === 0) {
+                prepTray.innerHTML = '<span class="text-amber-400 text-xs font-semibold italic w-full text-center">Önce Lavaş, Ekmek veya İskender seçin...</span>';
+                return;
+            }
+            state.preparedItems.forEach(key => {
+                const info = INGREDIENTS[key];
+                const tag = document.createElement('span');
+                tag.className = 'bg-white border-2 border-amber-400 px-2.5 py-1 rounded-xl font-bold text-xs shadow-sm flex items-center gap-1 animate-pop';
+                tag.innerHTML = `<span>${info.icon}</span> <span>${info.name}</span>`;
+                prepTray.appendChild(tag);
+            });
+        }
+
+        // --- SİPARİŞ OLUŞTURMA & KURYE ---
+        function generateOrderItems() {
+            const bases = ['lavas', 'ekmek', 'iskender'];
+            const proteins = ['et', 'tavuk'];
+            const availableToppings = ['domates', 'maydanoz', 'sogan', 'tursu', 'acisos'];
+            if (state.hasExtrasStand) availableToppings.push('patates');
+
+            const availableDrinks = ['ayran'];
+            if (state.hasDrinkFridge) availableDrinks.push('salgam', 'kola');
+
+            const order = [];
+            order.push(bases[Math.floor(Math.random() * bases.length)]);
+            order.push(proteins[Math.floor(Math.random() * proteins.length)]);
+
+            const toppingCount = Math.floor(Math.random() * 3) + 1;
+            const shuffled = [...availableToppings].sort(() => 0.5 - Math.random());
+            for (let i = 0; i < toppingCount; i++) order.push(shuffled[i]);
+
+            if (Math.random() > 0.35) {
+                order.push(availableDrinks[Math.floor(Math.random() * availableDrinks.length)]);
+            }
+            return order;
+        }
+
+        function generateOrder() {
+            const isVip = Math.random() < 0.22;
+            const pool = isVip ? VIP_CUSTOMERS : CUSTOMERS;
+            state.currentCustomer = pool[Math.floor(Math.random() * pool.length)];
+            state.currentOrder = generateOrderItems();
+
+            state.preparedItems = [];
+            state.isToasted = false;
+            state.patience = 100;
+            renderPrepTray();
+
+            const card = document.getElementById('customerCard');
+            const avatarEl = document.getElementById('customerAvatar');
+            const vipBadge = document.getElementById('vipBadge');
+
+            if (state.currentCustomer.isVip) {
+                card.classList.replace('border-amber-300', 'border-yellow-500');
+                card.classList.add('bg-amber-50/70');
+                vipBadge.classList.remove('hidden');
+            } else {
+                card.classList.replace('border-yellow-500', 'border-amber-300');
+                card.classList.remove('bg-amber-50/70');
+                vipBadge.classList.add('hidden');
+            }
+
+            avatarEl.childNodes[0].nodeValue = state.currentCustomer.avatar;
+            document.getElementById('customerName').textContent = state.currentCustomer.name;
+            updatePatienceUI();
+
+            const subTotal = calculateOrderSubtotal(state.currentOrder);
+            document.getElementById('orderValueDisplay').textContent = state.currentCustomer.isVip ? `${subTotal * 3} TL (3X VIP)` : `${subTotal} TL`;
+
+            orderItemsContainer.innerHTML = '';
+            state.currentOrder.forEach(key => {
+                const info = INGREDIENTS[key];
+                const badge = document.createElement('span');
+                badge.className = 'bg-white border border-amber-300 px-2.5 py-1 rounded-lg font-bold text-xs text-amber-950 shadow-sm flex items-center gap-1 animate-pop';
+                badge.innerHTML = `<span>${info.icon}</span> <span>${info.name}</span>`;
+                orderItemsContainer.appendChild(badge);
+            });
+        }
+
+        function spawnCourierOrder() {
+            if (!state.hasCourier || state.courierOrder) return;
+            state.courierOrder = generateOrderItems();
+            state.courierTimeLeft = 32;
+
+            const courierItemsEl = document.getElementById('courierOrderItems');
+            courierItemsEl.innerHTML = '';
+            state.courierOrder.forEach(key => {
+                const info = INGREDIENTS[key];
+                const b = document.createElement('span');
+                b.className = 'bg-white border border-red-300 px-2 py-0.5 rounded text-[11px] font-bold text-red-950';
+                b.textContent = `${info.icon} ${info.name}`;
+                courierItemsEl.appendChild(b);
+            });
+
+            document.getElementById('courierTimerBadge').textContent = `${state.courierTimeLeft}s`;
+            document.getElementById('courierSection').classList.remove('hidden');
+            playSound('toast');
+            showToast('Merkez kurye siparişi geldi!', '🛵');
+        }
+
+        function checkOrderMatch(targetOrder, currentPrep) {
+            if (targetOrder.length !== currentPrep.length) return false;
+            return [...targetOrder].sort().every((val, i) => val === [...currentPrep].sort()[i]);
+        }
+
+        document.getElementById('sendCourierBtn').addEventListener('click', () => {
+            if (!state.isPlaying || state.isPaused || !state.courierOrder) return;
+            if (checkOrderMatch(state.courierOrder, state.preparedItems)) {
+                const menuTotal = calculateOrderSubtotal(state.courierOrder);
+                const earned = menuTotal * 2 + 50;
+                state.score += earned;
+                state.ordersCompleted++;
+                updateHeaderUI();
+                window.triggerSave();
+                playSound('success');
+                showToast(`Kurye yola çıktı! +${earned} TL`, '🛵');
+                state.courierOrder = null;
+                state.courierSpawnCooldown = 14;
+                document.getElementById('courierSection').classList.add('hidden');
+                state.preparedItems = [];
+                state.isToasted = false;
+                renderPrepTray();
+            } else {
+                playSound('error');
+                showToast('Kurye siparişi eksik veya yanlış!', '❌');
+            }
+        });
+
+        // --- SERVİS ETME ---
+        document.getElementById('serveBtn').addEventListener('click', () => {
+            if (!state.isPlaying || state.isPaused) return;
+            if (state.preparedItems.length === 0) {
+                playSound('error');
+                showToast('Boş tepsi servis edilemez!', '⚠️');
+                return;
+            }
+
+            if (checkOrderMatch(state.currentOrder, state.preparedItems)) {
+                const menuTotal = calculateOrderSubtotal(state.currentOrder);
+                const tip = Math.floor(state.patience / 5);
+                const toastBonus = state.isToasted ? 15 : 0;
+                state.combo++;
+                const comboBonus = state.combo > 1 ? state.combo * 10 : 0;
+                const vipMultiplier = (state.currentCustomer && state.currentCustomer.isVip) ? 3 : 1;
+
+                const totalEarned = (menuTotal + tip + toastBonus + comboBonus) * vipMultiplier;
+                state.score += totalEarned;
+                state.ordersCompleted++;
+                updateHeaderUI();
+                window.triggerSave();
+
+                if (vipMultiplier > 1) showToast(`👑 VIP GURME! +${totalEarned} TL`, '🤑');
+                else if (state.combo > 1) showToast(`${state.combo}x Seri! +${totalEarned} TL`, '🔥');
+                else showToast(`Eline sağlık Usta! +${totalEarned} TL`, '😋');
+
+                playSound('success');
+                generateOrder();
+            } else {
+                state.combo = 0;
+                state.patience -= 25;
+                playSound('error');
+                showToast('Sipariş eksik veya yanlış!', '❌');
+                updatePatienceUI();
+            }
+        });
+
+        // --- DÜKKAN MARKETİ ---
+        function updateShopUI() {
+            document.getElementById('shopBalanceDisplay').textContent = `${state.score} TL`;
+            document.getElementById('knifeLvlBadge').textContent = `Sv.${state.knifeLevel}`;
+            document.getElementById('trayLvlBadge').textContent = `${state.maxPortions} Kapasite`;
+            document.getElementById('teaLvlBadge').textContent = `Sv.${state.teaLevel}`;
+
+            const buyKnifeBtn = document.getElementById('buyKnifeBtn');
+            if (state.knifeLevel >= 3) {
+                buyKnifeBtn.textContent = 'Maksimum';
+                buyKnifeBtn.disabled = true;
+            } else {
+                buyKnifeBtn.textContent = `${state.knifeCost} TL`;
+                buyKnifeBtn.disabled = state.score < state.knifeCost;
+            }
+
+            const buyTrayBtn = document.getElementById('buyTrayBtn');
+            if (state.trayLevel >= 3) {
+                buyTrayBtn.textContent = 'Maksimum';
+                buyTrayBtn.disabled = true;
+            } else {
+                buyTrayBtn.textContent = `${state.trayCost} TL`;
+                buyTrayBtn.disabled = state.score < state.trayCost;
+            }
+
+            const buyTeaBtn = document.getElementById('buyTeaBtn');
+            if (state.teaLevel >= 3) {
+                buyTeaBtn.textContent = 'Maksimum';
+                buyTeaBtn.disabled = true;
+            } else {
+                buyTeaBtn.textContent = `${state.teaCost} TL`;
+                buyTeaBtn.disabled = state.score < state.teaCost;
+            }
+
+            const buyDrinkFridgeBtn = document.getElementById('buyDrinkFridgeBtn');
+            if (state.hasDrinkFridge) {
+                buyDrinkFridgeBtn.textContent = 'Alındı ✓';
+                buyDrinkFridgeBtn.disabled = true;
+            } else {
+                buyDrinkFridgeBtn.textContent = `${state.drinkFridgeCost} TL`;
+                buyDrinkFridgeBtn.disabled = state.score < state.drinkFridgeCost;
+            }
+
+            const buyCourierBtn = document.getElementById('buyCourierBtn');
+            if (state.hasCourier) {
+                buyCourierBtn.textContent = 'Kiralandı ✓';
+                buyCourierBtn.disabled = true;
+            } else {
+                buyCourierBtn.textContent = `${state.courierCost} TL`;
+                buyCourierBtn.disabled = state.score < state.courierCost;
+            }
+
+            const buyExtrasBtn = document.getElementById('buyExtrasBtn');
+            if (state.hasExtrasStand) {
+                buyExtrasBtn.textContent = 'Alındı ✓';
+                buyExtrasBtn.disabled = true;
+            } else {
+                buyExtrasBtn.textContent = `${state.extrasCost} TL`;
+                buyExtrasBtn.disabled = state.score < state.extrasCost;
+            }
+
+            const buyDecorBtn = document.getElementById('buyDecorBtn');
+            if (state.hasDecor) {
+                buyDecorBtn.textContent = 'Alındı ✓';
+                buyDecorBtn.disabled = true;
+            } else {
+                buyDecorBtn.textContent = `${state.decorCost} TL`;
+                buyDecorBtn.disabled = state.score < state.decorCost;
+            }
+        }
+
+        function openMarket() {
+            state.isPaused = true;
+            updateShopUI();
+            shopModal.classList.remove('hidden');
+        }
+
+        function closeMarket() {
+            shopModal.classList.add('hidden');
+            if (state.isPlaying) state.isPaused = false;
+        }
+
+        document.getElementById('openShopBtn').addEventListener('click', openMarket);
+        document.getElementById('openShopEndBtn').addEventListener('click', openMarket);
+        document.getElementById('closeShopBtn').addEventListener('click', closeMarket);
+        document.getElementById('resumeGameBtn').addEventListener('click', closeMarket);
+
+        document.getElementById('buyDrinkFridgeBtn').addEventListener('click', () => {
+            if (state.score < state.drinkFridgeCost || state.hasDrinkFridge) return;
+            state.score -= state.drinkFridgeCost;
+            state.hasDrinkFridge = true;
+            state.dailyLogs.push(`Gün ${state.day}: Merkez İçecek Siparişi (Kola & Şalgam) açıldı!`);
+            refreshUnlockedIngredientsUI();
+            updateHeaderUI();
+            updateShopUI();
+            window.triggerSave();
+            playSound('success');
+            showToast('Kola (30 TL) ve Şalgam Suyu (30 TL) açıldı!', '🥤');
+        });
+
+        document.getElementById('buyCourierBtn').addEventListener('click', () => {
+            if (state.score < state.courierCost || state.hasCourier) return;
+            state.score -= state.courierCost;
+            state.hasCourier = true;
+            state.courierSpawnCooldown = 3;
+            state.dailyLogs.push(`Gün ${state.day}: Moto Kurye kiralandı!`);
+            updateHeaderUI();
+            updateShopUI();
+            window.triggerSave();
+            playSound('success');
+            showToast('Moto Kurye kiralandı!', '🛵');
+        });
+
+        document.getElementById('buyKnifeBtn').addEventListener('click', () => {
+            if (state.score < state.knifeCost || state.knifeLevel >= 3) return;
+            state.score -= state.knifeCost;
+            state.knifeLevel++;
+            state.cutAmount++;
+            state.knifeCost += 1500;
+            if (bladeMesh) bladeMesh.material.color.setHex(0xfacc15);
+            state.dailyLogs.push(`Gün ${state.day}: Altın Bıçak Sv.${state.knifeLevel} alındı!`);
+            updateHeaderUI();
+            updateShopUI();
+            window.triggerSave();
+            playSound('success');
+            showToast('Altın Elektrikli Bıçak alındı!', '⚡');
+        });
+
+        document.getElementById('buyTrayBtn').addEventListener('click', () => {
+            if (state.score < state.trayCost || state.trayLevel >= 3) return;
+            state.score -= state.trayCost;
+            state.trayLevel++;
+            state.maxPortions += 3;
+            state.trayCost += 1500;
+            state.dailyLogs.push(`Gün ${state.day}: Geniş Tepsi (${state.maxPortions} kapasite) alındı!`);
+            updateHeaderUI();
+            updateProteinUI();
+            updateShopUI();
+            window.triggerSave();
+            playSound('success');
+            showToast('Geniş tepsi alındı!', '🍽️');
+        });
+
+        document.getElementById('buyTeaBtn').addEventListener('click', () => {
+            if (state.score < state.teaCost || state.teaLevel >= 3) return;
+            state.score -= state.teaCost;
+            state.teaLevel++;
+            state.patienceRate *= 0.8;
+            state.teaCost += 1500;
+            state.dailyLogs.push(`Gün ${state.day}: İkram Çayı Sv.${state.teaLevel} alındı!`);
+            updateHeaderUI();
+            updateShopUI();
+            window.triggerSave();
+            playSound('success');
+            showToast('İkram çayı alındı!', '🍵');
+        });
+
+        document.getElementById('buyExtrasBtn').addEventListener('click', () => {
+            if (state.score < state.extrasCost || state.hasExtrasStand) return;
+            state.score -= state.extrasCost;
+            state.hasExtrasStand = true;
+            state.dailyLogs.push(`Gün ${state.day}: Patates Kızartma Ünitesi alındı!`);
+            refreshUnlockedIngredientsUI();
+            updateHeaderUI();
+            updateShopUI();
+            window.triggerSave();
+            playSound('success');
+            showToast('Patates Kızartması (+35 TL) açıldı!', '🍟');
+        });
+
+        document.getElementById('buyDecorBtn').addEventListener('click', () => {
+            if (state.score < state.decorCost || state.hasDecor) return;
+            state.score -= state.decorCost;
+            state.hasDecor = true;
+            if (decorGroup) decorGroup.visible = true;
+            state.dailyLogs.push(`Gün ${state.day}: 3D Lüks Dükkan Dekoru kuruldu!`);
+            updateHeaderUI();
+            updateShopUI();
+            window.triggerSave();
+            playSound('success');
+            showToast('3D Lüks Dükkan Dekoru kuruldu!', '🏮');
+        });
+
+        // --- TAM EKRAN, DIŞARI, AYARLAR, PROFİL, İNDİRME ---
+        function toggleFullScreen() {
+            try {
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen().catch(() => {});
+                } else {
+                    document.exitFullscreen().catch(() => {});
+                }
+            } catch (e) {}
+        }
+
+        document.getElementById('fullscreenBtn').addEventListener('click', toggleFullScreen);
+        document.getElementById('modalFullscreenBtn').addEventListener('click', toggleFullScreen);
+
+        document.getElementById('outsideBtn').addEventListener('click', () => {
+            state.isPaused = true;
+            if (camera) {
+                cameraMode = 'street';
+                camera.position.set(-1.5, 2.0, 7.8);
+                camera.lookAt(-2.2, 0, 0);
+            }
+            document.getElementById('outsideCashText').textContent = `${state.score} TL`;
+            document.getElementById('outsideModal').classList.remove('hidden');
+        });
+
+        document.getElementById('returnInsideBtn').addEventListener('click', () => {
+            document.getElementById('outsideModal').classList.add('hidden');
+            if (camera) {
+                cameraMode = 'room';
+                camera.position.set(0, 0.75, 4.6);
+                camera.lookAt(0, 0.1, 0);
+            }
+            if (state.isPlaying) state.isPaused = false;
+            showToast('Tekrar hoş geldin Usta!', '🥙');
+        });
+
+        document.getElementById('navSettingsBtn').addEventListener('click', () => {
+            state.isPaused = true;
+            document.getElementById('settingsModal').classList.remove('hidden');
+        });
+
+        function closeSettings() {
+            document.getElementById('settingsModal').classList.add('hidden');
+            if (state.isPlaying) state.isPaused = false;
+        }
+        document.getElementById('closeSettingsBtn').addEventListener('click', closeSettings);
+        document.getElementById('resumeSettingsBtn').addEventListener('click', closeSettings);
+
+        document.getElementById('toggleSoundBtn').addEventListener('click', (e) => {
+            state.soundEnabled = !state.soundEnabled;
+            if (state.soundEnabled) {
+                e.target.textContent = '🔊 Açık';
+                e.target.className = 'px-4 py-2 rounded-xl font-display font-bold text-sm bg-emerald-600 text-white shadow';
+            } else {
+                e.target.textContent = '🔇 Kapalı';
+                e.target.className = 'px-4 py-2 rounded-xl font-display font-bold text-sm bg-red-600 text-white shadow';
+            }
+        });
+
+        document.getElementById('navProfileBtn').addEventListener('click', () => {
+            state.isPaused = true;
+            state.level = Math.floor(state.ordersCompleted / 3) + 1;
+            const rankIdx = Math.min(RANKS.length - 1, Math.floor((state.level - 1) / 2));
+            const xpInLevel = state.ordersCompleted % 3;
+
+            document.getElementById('profileShopName').textContent = state.shopName;
+            document.getElementById('profileRankTitle').textContent = `Seviye ${state.level} • ${RANKS[rankIdx]}`;
+            document.getElementById('profileLevelVal').textContent = state.level;
+            document.getElementById('profileXpText').textContent = `${xpInLevel} / 3 Sipariş`;
+            document.getElementById('profileXpBar').style.width = `${(xpInLevel / 3) * 100}%`;
+            document.getElementById('profileTotalCash').textContent = `${state.score} TL`;
+            document.getElementById('profileTotalOrders').textContent = state.ordersCompleted;
+
+            const logList = document.getElementById('dailyLogList');
+            logList.innerHTML = '';
+            [...state.dailyLogs].reverse().forEach(entry => {
+                const li = document.createElement('li');
+                li.className = 'bg-amber-50 p-2 rounded-lg font-semibold border border-amber-200';
+                li.textContent = entry;
+                logList.appendChild(li);
+            });
+
+            document.getElementById('profileModal').classList.remove('hidden');
+        });
+
+        function closeProfile() {
+            document.getElementById('profileModal').classList.add('hidden');
+            if (state.isPlaying) state.isPaused = false;
+        }
+        document.getElementById('closeProfileBtn').addEventListener('click', closeProfile);
+        document.getElementById('resumeProfileBtn').addEventListener('click', closeProfile);
+
+        // --- İNDİRME VE PAYLAŞMA ---
+        function getGamePackageHtml() {
+            window.triggerSave();
+            const cloneDoc = document.documentElement.cloneNode(true);
+            const modalEl = cloneDoc.querySelector('#downloadModal');
+            if (modalEl) modalEl.classList.add('hidden');
+            const canvasEl = cloneDoc.querySelector('#threeContainer canvas');
+            if (canvasEl) canvasEl.remove();
+            return '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
+        }
+
+        document.getElementById('navDownloadBtn').addEventListener('click', () => {
+            state.isPaused = true;
+            document.getElementById('downloadModal').classList.remove('hidden');
+        });
+
+        document.getElementById('closeDownloadModalBtn').addEventListener('click', () => {
+            document.getElementById('downloadModal').classList.add('hidden');
+            if (state.isPlaying) state.isPaused = false;
+        });
+
+        document.getElementById('downloadGameBtn').addEventListener('click', () => {
+            const fullCode = getGamePackageHtml();
+            const fileName = 'Doner_Ustasi_Oyunu.html';
+            try {
+                const blob = new Blob([fullCode], { type: 'application/octet-stream' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = fileName;
+                document.body.appendChild(a);
+                a.click();
+                setTimeout(() => {
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                }, 1000);
+                document.getElementById('downloadModal').classList.add('hidden');
+                if (state.isPlaying) state.isPaused = false;
+                showToast('Oyun dosyası indirildi!', '⬇️');
+            } catch (e) {
+                const dataUrl = 'data:application/octet-stream;charset=utf-8,' + encodeURIComponent(fullCode);
+                window.location.href = dataUrl;
+                showToast('İndirme başlatıldı!', '⬇️');
+            }
+        });
+
+        document.getElementById('shareGameBtn').addEventListener('click', async () => {
+            const fullCode = getGamePackageHtml();
+            const fileName = 'Doner_Ustasi_Oyunu.html';
+            try {
+                const file = new File([fullCode], fileName, { type: 'text/html' });
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    await navigator.share({
+                        title: 'Döner Ustası Oyunu',
+                        files: [file]
+                    });
+                    document.getElementById('downloadModal').classList.add('hidden');
+                    if (state.isPlaying) state.isPaused = false;
+                    return;
+                }
+            } catch (e) {}
+
+            try {
+                await navigator.clipboard.writeText(fullCode);
+                showToast('Oyun dosyası kopyalandı!', '📋');
+            } catch (e) {
+                showToast('Yukarıdaki İndir butonunu kullanabilirsin.', '⬇️');
+            }
+        });
+
+        // --- OYUN DÖNGÜSÜ ---
+        let gameTimerInterval, patienceInterval;
+
+        function startDay(isFirstStart = false) {
+            initAudio();
+
+            if (isFirstStart) {
+                const inputVal = document.getElementById('shopNameInput').value.trim();
+                if (inputVal) state.shopName = inputVal;
+                if (state.ordersCompleted === 0 && state.day === 1) {
+                    state.dailyLogs = [`Gün 1: ${state.shopName} hizmete açıldı!`];
+                }
+            } else {
+                state.day++;
+                state.dailyLogs.push(`Gün ${state.day}: Yeni iş günü başladı! (Kasa: ${state.score} TL)`);
+            }
+
+            window.triggerSave();
+            refreshUnlockedIngredientsUI();
+            state.timeLeft = 90;
+            state.isPlaying = true;
+            state.isPaused = false;
+            state.meatStock = 2;
+            state.chickenStock = 2;
+            state.combo = 0;
+            state.courierOrder = null;
+            document.getElementById('courierSection').classList.add('hidden');
+
+            updateHeaderUI();
+            timerDisplay.textContent = `${state.timeLeft}s`;
+            timerDisplay.classList.remove('text-red-300');
+            updateProteinUI();
+
+            gameModal.classList.add('hidden');
+            document.getElementById('shopNameInputGroup').classList.add('hidden');
+            document.getElementById('finalStats').classList.add('hidden');
+            document.getElementById('openShopEndBtn').classList.add('hidden');
+
+            generateOrder();
+
+            clearInterval(gameTimerInterval);
+            gameTimerInterval = setInterval(() => {
+                if (state.isPaused) return;
+                state.timeLeft--;
+                timerDisplay.textContent = `${state.timeLeft}s`;
+                if (state.timeLeft <= 10) timerDisplay.classList.add('text-red-300');
+
+                if (state.hasCourier) {
+                    if (state.courierOrder) {
+                        state.courierTimeLeft--;
+                        document.getElementById('courierTimerBadge').textContent = `${state.courierTimeLeft}s`;
+                        if (state.courierTimeLeft <= 0) {
+                            state.courierOrder = null;
+                            state.courierSpawnCooldown = 14;
+                            document.getElementById('courierSection').classList.add('hidden');
+                            showToast('Kurye gecikti, sipariş iptal oldu!', '🛵');
+                        }
+                    } else {
+                        state.courierSpawnCooldown--;
+                        if (state.courierSpawnCooldown <= 0) spawnCourierOrder();
+                    }
+                }
+
+                if (state.timeLeft <= 0) endDay();
+            }, 1000);
+
+            clearInterval(patienceInterval);
+            patienceInterval = setInterval(() => {
+                if (!state.isPlaying || state.isPaused) return;
+                const baseSpeed = 0.25 + (state.ordersCompleted * 0.02);
+                const vipFactor = (state.currentCustomer && state.currentCustomer.isVip) ? 1.2 : 1.0;
+                state.patience -= (baseSpeed * state.patienceRate * vipFactor);
+                updatePatienceUI();
+
+                if (state.patience <= 0) {
+                    state.combo = 0;
+                    playSound('error');
+                    showToast('Müşteri çok bekledi ve gitti!', '😡');
+                    generateOrder();
+                }
+            }, 100);
+        }
+
+        function endDay() {
+            state.isPlaying = false;
+            clearInterval(gameTimerInterval);
+            clearInterval(patienceInterval);
+            playSound('success');
+
+            state.dailyLogs.push(`Gün ${state.day} Bitti: Kasa ${state.score} TL, Toplam ${state.ordersCompleted} sipariş.`);
+
+            document.getElementById('modalTitle').textContent = `Gün ${state.day} Tamamlandı!`;
+            document.getElementById('modalDesc').textContent = `${state.shopName} bugün harika iş çıkardı! Kasandaki parayla marketten yeni ekipman alabilirsin.`;
+            document.getElementById('dayReportTitle').textContent = `${state.shopName} • Gün ${state.day} Raporu`;
+            document.getElementById('finalStats').classList.remove('hidden');
+            document.getElementById('finalScore').textContent = `${state.score} TL`;
+            document.getElementById('finalOrders').textContent = `Tamamlanan Sipariş: ${state.ordersCompleted}`;
+            document.getElementById('openShopEndBtn').classList.remove('hidden');
+            document.getElementById('startBtn').textContent = `GÜN ${state.day + 1}'E BAŞLA! 🚀`;
+            window.triggerSave();
+            gameModal.classList.remove('hidden');
+        }
+
+        document.getElementById('startBtn').addEventListener('click', () => {
+            const isFirst = !document.getElementById('shopNameInputGroup').classList.contains('hidden');
+            startDay(isFirst);
+        });
+
+        window.addEventListener('load', () => {
+            initThreeJS();
+            loadLocalProgress();
+        });
+    </script>
+
+<iframe ng-non-bindable="" frameborder="0" hspace="0" marginheight="0" marginwidth="0" scrolling="no" tabindex="-1" vspace="0" width="100%" aria-hidden="true" id="I0_1796756604759" name="I0_1796756604759" src="https://bard-frontend.firebaseapp.com/__/auth/iframe?apiKey=AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY&amp;appName=%5BDEFAULT%5D&amp;v=11.6.1&amp;eid=p&amp;usegapi=1&amp;jsh=m%3B%2F_%2Fscs%2Fabc-static%2F_%2Fjs%2Fk%3Dgapi.lb.tr.ivEw8aEUM_0.O%2Fd%3D1%2Frs%3DAHpOoo9IjblDcZdGas6dWd2IUf6-NCDPRA%2Fm%3D__features__#id=I0_1796756604759&amp;_gfid=I0_1796756604759&amp;parent=blob%3A%2F%2F&amp;pfname=&amp;rpctoken=36560649" style="position: absolute; top: -100px; width: 1px; height: 1px;"></iframe></body></html>
